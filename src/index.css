@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-noir-950: #0d090c;
+  --color-noir-900: #160f14;
+  --color-noir-800: #22161e;
+  --color-noir-700: #31202b;
+  --color-wine-900: #4a1226;
+  --color-wine-700: #8f2246;
+  --color-wine-500: #d4456e;
+  --color-wine-400: #e56389;
+  --color-blush-200: #f5d6df;
+  --color-blush-100: #fdf6f8;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #fdf6f8;
+    background-color: #0d090c;
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #0d090c;
+    color: #fdf6f8;
+    overflow-x: hidden;
+  }
+}
+
+/* Fixed backdrop layer avoids iOS Safari background-attachment:fixed bugs */
+.velvet-ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background-color: #0d090c;
+  background-image:
+    radial-gradient(ellipse 80% 52% at 15% -5%, rgba(168, 34, 78, 0.26), transparent 64%),
+    radial-gradient(ellipse 65% 48% at 88% 12%, rgba(212, 69, 110, 0.15), transparent 60%),
+    radial-gradient(ellipse 85% 58% at 50% 102%, rgba(110, 24, 54, 0.2), transparent 66%);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.velvet-card {
+  background: linear-gradient(165deg, rgba(31, 20, 28, 0.88) 0%, rgba(19, 12, 17, 0.94) 100%);
+  border: 1px solid rgba(245, 214, 223, 0.11);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 224, 234, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.velvet-glow-btn {
+  background: linear-gradient(135deg, #d4456e 0%, #9b224a 100%);
+  box-shadow:
+    0 10px 28px rgba(212, 69, 110, 0.34),
+    inset 0 1px 0 rgba(255, 224, 234, 0.28);
+}
+
+.velvet-glow-btn:hover {
+  background: linear-gradient(135deg, #e2537d 0%, #ad2954 100%);
+  box-shadow:
+    0 12px 34px rgba(226, 83, 125, 0.44),
+    inset 0 1px 0 rgba(255, 232, 240, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
