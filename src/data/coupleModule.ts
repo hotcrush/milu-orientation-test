@@ -195,13 +195,19 @@ export function computeCoupleMatch(params: {
   }
 
   const matchedWeight = mutualYes.length * 1.0 + mutualExplore.length * 0.72;
+  const hasAnyMatch = mutualYes.length > 0 || mutualExplore.length > 0;
   const denom = Math.max(openPool, 10);
-  const rawPct = Math.round(Math.min(99, Math.max(28, (matchedWeight / denom) * 100 + 18)));
+  const rawPct = hasAnyMatch
+    ? Math.round(Math.min(99, Math.max(20, (matchedWeight / denom) * 100 + 16)))
+    : 0;
 
   let tierTitle = '灵魂共振 · 危险默契';
   let tierSummary = '你们在暗夜频率上惊人同频——许多未曾说出口的隐秘心动，原来对方也在悄悄期待。';
 
-  if (rawPct >= 86) {
+  if (!hasAnyMatch) {
+    tierTitle = '暂未重合 · 边界鲜明';
+    tierSummary = '本次 30 项清单中暂未出现双方共同勾选的交集，单方拒绝项已为你彻底保密；不妨聊聊清单之外的专属喜好。';
+  } else if (rawPct >= 86) {
     tierTitle = '天作之合 · 炽烈同频';
     tierSummary = '极高的双向默契度！无论氛围铺垫还是心跳张力，你们都拥有天然同步的亲密磁场。';
   } else if (rawPct >= 70) {

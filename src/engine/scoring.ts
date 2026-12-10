@@ -88,7 +88,7 @@ function buildDimensionInterpretation(key: DimensionKey, score: number): string 
 }
 
 function computePowerDynamic(dom: number, sub: number): PowerDynamicProfile {
-  const isEgalitarian = dom < 42 && sub < 42;
+  const isEgalitarian = dom <= 52 && sub <= 52;
   if (isEgalitarian) {
     return {
       code: 'EQUAL',
@@ -97,7 +97,7 @@ function computePowerDynamic(dom: number, sub: number): PowerDynamicProfile {
       subScore: sub,
       label: '平等流动型 · 无明显权力差偏好',
       description:
-        '你在主导与臣服两个维度上均保持克制，相比带有控制或顺从色彩的权力拉扯，你更偏爱自然平等、温柔互映的亲密相处。',
+        '你在主导与臣服两个维度上均保持平和克制，相比带有控制或顺从色彩的权力拉扯，你更偏爱自然平等、温柔互映的亲密相处。',
       isEgalitarian: true,
     };
   }
@@ -236,8 +236,8 @@ function selectArchetype(
     return ARCHETYPES.frost_sovereign;
   }
 
-  // 7. Quiet aesthetic muse
-  if (s.sensuality <= 46 && s.tension <= 46) {
+  // 7. Quiet aesthetic muse (including purely neutral all-50 responses)
+  if (s.sensuality <= 52 && s.tension <= 52) {
     return ARCHETYPES.stillwater_muse;
   }
 

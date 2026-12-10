@@ -398,12 +398,23 @@ export function calculateFactor23Report(
 
   const topFactors = [...factors].sort((a, b) => b.score - a.score);
   const maxScore = topFactors[0]?.score ?? 0;
+  const minScore = topFactors[topFactors.length - 1]?.score ?? 0;
   const top1 = topFactors[0];
   const top2 = topFactors[1];
   const top3 = topFactors[2];
 
-  const headline = `核心显性因子：${top1.code}·${top1.name}（${top1.score}） / ${top2.code}·${top2.name}（${top2.score}）`;
-  const overview = `在 A–W 共 23 项性心理因子中，你的星芒峰值清晰指向「${top1.name} (${top1.score}分)」、「${top2.name} (${top2.score}分)」与「${top3.name} (${top3.score}分)」。${top1.highNote}`;
+  let headline = `核心显性因子：${top1.code}·${top1.name}（${top1.score}） / ${top2.code}·${top2.name}（${top2.score}）`;
+  let overview = `在 A–W 共 23 项性心理因子中，你的星芒峰值清晰指向「${top1.name} (${top1.score}分)」、「${top2.name} (${top2.score}分)」与「${top3.name} (${top3.score}分)」。${top1.highNote}`;
+
+  if (maxScore === 0) {
+    headline = '全因子静默 · 零显性触发（0 / 25）';
+    overview =
+      '在本次作答中，你的全部 23 项性心理因子均为 0 分，说明你当前对所列情境保持极度克制、偏好极致平淡，或正处于澄明低欲状态。';
+  } else if (maxScore === minScore) {
+    headline = `全因子均衡分布（全部 ${maxScore} 分）`;
+    overview =
+      '你的 23 项性心理因子得分完全一致，呈现出无明显偏向的均衡轮廓；如果想更精准地看见自己的独特星芒，建议重新作答时尽量拉开“符合”与“不符合”的区分度。';
+  }
 
   return {
     id: `f23-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,

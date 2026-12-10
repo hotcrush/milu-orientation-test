@@ -483,7 +483,11 @@ export function calculateBdsmReport(answers: Record<string, LikertValue>): BdsmR
 
   const top1 = roles[0];
   const top2 = roles[1];
-  const summary = `你的暗夜主色由「${top1.name} (${top1.score}%)」与「${top2.name} (${top2.score}%)」共同勾勒——${top1.tagline}，同时在深层潜意识里携带着${top2.name}的独特反差张力。`;
+  const minRole = roles[roles.length - 1];
+  const summary =
+    top1.score === minRole.score
+      ? `你的 16 项角色倾向目前完全均衡（均为 ${top1.score}%），呈现高度中立状态；建议在重测时顺从第一直觉拉开区分度，以解锁更鲜明的暗夜反差角色。`
+      : `你的暗夜主色由「${top1.name} (${top1.score}%)」与「${top2.name} (${top2.score}%)」共同勾勒——${top1.tagline}，同时在深层潜意识里携带着${top2.name}的独特反差张力。`;
 
   return {
     id: `bdsm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
