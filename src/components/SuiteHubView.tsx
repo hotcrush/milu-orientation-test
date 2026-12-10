@@ -1,4 +1,5 @@
 import {
+  ArrowDown,
   ArrowRight,
   Crown,
   Flame,
@@ -26,65 +27,63 @@ const SUITE_MODULES: {
   meta: string;
   description: string;
   highlights: string[];
-  featured?: boolean;
 }[] = [
   {
     id: 'factor23',
     number: '01',
-    badge: '原版 69 题复刻',
-    title: 'A–W 23 维性偏好测试（69 题完整版）',
-    meta: '69 题完整版 / 23 题极速版 · 23 轴星芒雷达图 + A–W 完整得分表',
+    badge: '69 题 / 23 题',
+    title: 'A–W 23 维性偏好测试',
+    meta: '23 轴星芒雷达图 · A–W 完整因子得分表 · P2P 双人叠加对比',
     description:
-      '原汁原味还原全网经典的 A–W 23 项性心理因子矩阵（扮演、受辱、羞辱、同性、群体、暴露、臣服、征服、服从、控制、受虐、虐待、占有、纯爱、NTR、窥探、保护、叛逆、开放、被迫、强迫、跨性、恋物），自动高亮峰值因子并支持一键生成 23 维完整长图海报。',
-    highlights: ['23 轴星芒大雷达图', '金色自动高亮峰值因子', 'A–W 完整得分表 + 长图海报'],
-    featured: true,
+      '覆盖扮演、臣服、征服、服从、控制、纯爱、窥探、占有、恋物等全部 23 项性心理因子，自动高亮峰值项并支持导出多平台分享海报。',
+    highlights: ['23 轴星芒雷达', 'A–W 得分总表', 'P2P 双人叠加'],
   },
   {
     id: 'milu',
     number: '02',
-    badge: '人气主推',
+    badge: '48 题 / 24 题',
     title: '麋鹿八维性偏好原型测试',
-    meta: '48 题深度 / 24 题速测 · 八维雷达 + 10 种暗夜麋鹿原型',
+    meta: '八维丝绒雷达 · Dom / Switch / Sub 光谱 · 10 种暗夜麋鹿原型',
     description:
-      '掌控还是臣服，纯爱还是张力？拆解 Dom/Sub 权力光谱、纯爱×感官象限与 6 项隐秘亲密开关，匹配你的专属暗夜麋鹿原型。',
-    highlights: ['八维丝绒雷达图', 'Dom/Switch/Sub 光谱', '1080×2880 长图'],
+      '围绕主导、臣服、感官、纯爱、开放、张力、依恋与边界八大维度，生成灵肉二维象限、6 项细项热力与专属暗夜麋鹿人格原型。',
+    highlights: ['八维丝绒雷达', 'Dom/Sub 光谱', '10 种麋鹿原型'],
   },
   {
     id: 'bdsm',
     number: '03',
-    badge: '反差揭秘',
+    badge: '36 题',
     title: 'BDSM 16 维亲密角色谱',
-    meta: '36 题沉浸情境 · 16 种亲密角色百分比排行',
+    meta: '16 种亲密角色百分比排行 · Top 3 反差金字塔',
     description:
-      '测出表面克制之下隐藏的 16 种反差角色浓度——主导、臣服、傲娇挑衅（Brat）、驯服者、野性狩猎、丝带束缚与纯爱温和全榜呈现。',
-    highlights: ['Top 3 反差金字塔', '16 项角色全榜', '排行长图海报'],
+      '同步测算主导掌控、柔情臣服、自由切换、傲娇挑衅（Brat）、驯服者、野性猎手、丝带束缚与纯爱温和等 16 种角色的匹配浓度。',
+    highlights: ['Top 3 反差角色', '16 项角色全榜', '排行长图海报'],
   },
   {
     id: 'sri',
     number: '04',
-    badge: '深度自察',
+    badge: '24 题',
     title: '性压抑指数测评（SRI）',
-    meta: '24 题心理量表 · 0–100 压抑仪表盘 + 松绑指南',
+    meta: '0–100 压抑仪表盘 · 四维成因剖析 · 自我松绑建议',
     description:
-      '你的克制是真正的清冷自在，还是尚未松绑的羞耻内耗与理智刹车？量化四大成因维度，给出温和自我接纳建议。',
-    highlights: ['半圆 SRI 仪表盘', '四大压抑成因', '松绑建议海报'],
+      '从观念束缚、欲望表达顾虑、亲密紧绷感与自我愉悦许可门槛四个维度，量化评估内在克制与压抑程度，给出温和接纳指南。',
+    highlights: ['SRI 综合仪表盘', '四大压抑成因', '温和松绑指南'],
   },
   {
     id: 'couple',
     number: '05',
-    badge: '双人微醺',
+    badge: '30 项双人',
     title: '双人暗夜愿望清单匹配',
-    meta: '30 项 Yes / Maybe / No · 同机接力 & 异地加密密令',
+    meta: 'Yes / Maybe / No 匿名勾选 · 同机接力 & 异地加密密令',
     description:
-      '双方各自匿名勾选 30 项暗夜亲密愿望，系统只揭晓彼此都心动的交集清单，任何单方拒绝的项目彻底保密不尴尬。',
-    highlights: ['单方拒绝彻底隐藏', '同机接力 / 密令互换', '双人契合海报'],
+      '双方各自匿名勾选 30 项暗夜亲密愿望，系统仅揭晓彼此都心动的交集清单，任意一方选择不考虑的项目彻底隐藏保密。',
+    highlights: ['单方拒绝隐藏', '同机 / 密令匹配', '双人契合海报'],
   },
 ];
 
 function ModuleIcon({ id }: { id: Exclude<ActiveModule, 'hub'> }) {
   switch (id) {
     case 'factor23':
-      return <StarFour size={20} weight="fill" />;
+      return <StarFour size={20} weight="duotone" />;
     case 'milu':
       return <Flame size={20} weight="duotone" />;
     case 'bdsm':
@@ -103,9 +102,14 @@ export function SuiteHubView({
 }: SuiteHubViewProps) {
   const draftCount = draft ? Object.keys(draft.answers).length : 0;
 
+  const scrollToModules = () => {
+    const el = document.getElementById('suite-modules');
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <main className="mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:px-8">
-      {/* Split Midnight Suite Hero */}
+      {/* Balanced Midnight Suite Hero (No single module spotlighted) */}
       <section className="grid grid-cols-1 items-center gap-8 pt-8 pb-12 lg:grid-cols-12 lg:gap-12 lg:pt-12 lg:pb-16">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -125,27 +129,23 @@ export function SuiteHubView({
           </h1>
 
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#C9AEB8] sm:text-base">
-            完整收录经典 A–W 23 维 69 题星芒测试、麋鹿八维性偏好、BDSM 16 维角色谱、性压抑指数（SRI）与双人暗夜愿望匹配。全程本地隐私计算，支持手机端与完整高清长图海报一键导出。
+            收录 5 套成人亲密与性心理探索工具，涵盖多维偏好雷达、角色浓度排行、压抑指数评估与双人匿名匹配。全程本地隐私计算，每项测评均支持生成多平台分享海报。
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => onEnterModule('factor23')}
-              className="velvet-glow-btn inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3.5 text-sm font-semibold text-white transition active:scale-[0.98] sm:flex-none sm:px-8"
+              onClick={scrollToModules}
+              className="velvet-glow-btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 py-3.5 text-sm font-semibold text-white transition active:scale-[0.98]"
             >
-              <span>开始 23 维 69 题完整版</span>
-              <ArrowRight size={17} weight="bold" />
+              <span>浏览全部 5 项测评</span>
+              <ArrowDown size={16} weight="bold" />
             </button>
 
-            <button
-              type="button"
-              onClick={() => onEnterModule('couple')}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#F5D6DF]/22 bg-white/[0.05] px-5 py-3.5 text-sm font-semibold text-[#FDF6F8] transition hover:border-[#D4456E]/55 hover:bg-[#D4456E]/15 active:scale-[0.98] sm:flex-none"
-            >
-              <Heart size={16} weight="duotone" className="text-[#E56389]" />
-              <span>双人暗夜匹配</span>
-            </button>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F5D6DF]/14 bg-white/[0.03] px-4 py-3 text-xs text-[#C9AEB8]">
+              <LockKey size={15} weight="duotone" className="text-[#E56389]" />
+              <span>无需登录 · 数据仅留本机</span>
+            </span>
           </div>
 
           {draft && draftCount > 0 && (
@@ -154,7 +154,7 @@ export function SuiteHubView({
               onClick={onResumeMiluDraft}
               className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-[#F289A7] hover:underline"
             >
-              <span>检测到未完成的麋鹿八维测试进度（已答 {draftCount} 题），点此继续 →</span>
+              <span>检测到未完成的测评草稿（已答 {draftCount} 题），点此继续 →</span>
             </button>
           )}
         </motion.div>
@@ -174,7 +174,7 @@ export function SuiteHubView({
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D090C]/80 via-transparent to-[#D4456E]/10" />
               <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F5D6DF]/15 bg-[#0D090C]/70 px-4 py-2.5 text-xs text-[#EAD3DA] backdrop-blur-md">
-                <span>5 套暗夜完整测评 · 手机端 &amp; 高清海报全适配</span>
+                <span>5 套独立私密测评 · 支持手机端 &amp; 高清海报</span>
                 <span className="inline-flex items-center gap-1 font-medium text-[#F291AD]">
                   <LockKey size={14} weight="duotone" />
                   <span>纯前端零上传</span>
@@ -185,74 +185,68 @@ export function SuiteHubView({
         </motion.div>
       </section>
 
-      {/* 5-Module Bento Grid (1 Full-Width Flagship + 2x2 Balanced Grid = 0 Empty Cells) */}
-      <section className="border-t border-[#F5D6DF]/10 pt-12">
+      {/* Equal-Weight 5-Module Catalog (All 5 identical width, style, and visual hierarchy) */}
+      <section id="suite-modules" className="scroll-mt-20 border-t border-[#F5D6DF]/10 pt-12">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="font-editorial text-2xl font-semibold tracking-tight text-[#FDF6F8] sm:text-3xl">
-              选择今晚想探索的私密主题
+              选择今晚想探索的测评主题
             </h2>
             <p className="mt-2 text-sm text-[#BDA0AA]">
-              单人深度剖析或双人微醺互测，所有结果均保存于本机「私密记录」中。
+              五项独立测评自由选择，结果统一收录于本机「私密记录」中。
             </p>
           </div>
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="mt-7 grid grid-cols-1 gap-4">
           {SUITE_MODULES.map((mod) => (
             <button
               key={mod.id}
               type="button"
               onClick={() => onEnterModule(mod.id)}
-              className={`group flex flex-col justify-between rounded-3xl border p-6 text-left transition duration-200 active:scale-[0.99] sm:p-7 ${
-                mod.featured
-                  ? 'border-[#E56389]/45 bg-gradient-to-br from-[#3D1125]/85 via-[#1E0E17]/95 to-[#140A10] shadow-[0_20px_55px_rgba(143,34,70,0.3)] hover:border-[#E56389]/75 md:col-span-2'
-                  : 'velvet-card hover:border-[#D4456E]/50'
-              }`}
+              className="velvet-card group grid w-full grid-cols-1 items-center gap-4 rounded-2xl p-5 text-left transition duration-200 hover:border-[#D4456E]/55 active:scale-[0.995] sm:p-6 lg:grid-cols-12 lg:gap-6"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4456E]/22 text-[#F289A7]">
-                      <ModuleIcon id={mod.id} />
-                    </span>
-                    <span className="tabular-nums text-xs font-semibold tracking-widest text-[#9E828C]">
-                      NO.{mod.number}
-                    </span>
-                  </div>
-                  <span
-                    className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
-                      mod.featured
-                        ? 'bg-[#FDE6C4] text-[#1B110C]'
-                        : 'border border-[#D4456E]/35 bg-[#D4456E]/15 text-[#F7C5D3]'
-                    }`}
-                  >
-                    {mod.badge}
+              {/* Left: Index + Icon + Title & Description */}
+              <div className="flex items-start gap-4 lg:col-span-7">
+                <div className="flex shrink-0 flex-col items-center gap-1.5">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#D4456E]/18 text-[#F289A7] transition group-hover:bg-[#D4456E]/28">
+                    <ModuleIcon id={mod.id} />
+                  </span>
+                  <span className="tabular-nums text-[10px] font-semibold tracking-widest text-[#9E828C]">
+                    {mod.number}
                   </span>
                 </div>
 
-                <h3 className="font-editorial mt-4 text-xl font-semibold text-[#FDF6F8] sm:text-2xl">
-                  {mod.title}
-                </h3>
-                <p className="mt-1.5 text-xs font-medium text-[#F289A7]">{mod.meta}</p>
-                <p className="mt-3 max-w-4xl text-sm leading-relaxed text-[#C9AEB8]">
-                  {mod.description}
-                </p>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-editorial text-lg font-semibold text-[#FDF6F8] sm:text-xl">
+                      {mod.title}
+                    </h3>
+                    <span className="rounded-full border border-[#D4456E]/35 bg-[#D4456E]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#F7C5D3]">
+                      {mod.badge}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs font-medium text-[#F289A7]">{mod.meta}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#C9AEB8] sm:text-sm">
+                    {mod.description}
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#F5D6DF]/10 pt-4">
+              {/* Right: Uniform Highlight Tags + Entry Arrow */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F5D6DF]/10 pt-3.5 lg:col-span-5 lg:justify-end lg:border-t-0 lg:pt-0">
                 <div className="flex flex-wrap gap-1.5">
                   {mod.highlights.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-[#F5D6DF]/14 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-[#DFC6CE]"
+                      className="rounded-full border border-[#F5D6DF]/14 bg-white/[0.04] px-2.5 py-1 text-[11px] text-[#DFC6CE]"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#F7C5D3] transition group-hover:translate-x-1">
-                  <span>立即进入</span>
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D4456E]/40 bg-[#D4456E]/16 px-4 py-2 text-xs font-semibold text-[#FDF6F8] transition group-hover:bg-[#D4456E] group-hover:text-white">
+                  <span>进入测评</span>
                   <ArrowRight size={14} weight="bold" />
                 </span>
               </div>
