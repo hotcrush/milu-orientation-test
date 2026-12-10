@@ -3,8 +3,9 @@
  * 麋鹿测评 · 离线批量卡密生成工具（零后端、支持小红书/闲鱼/面包多/爱发电自动发卡）
  *
  * 用法：
- *   node scripts/gen-keys.mjs pro 20       # 生成 20 个全站 Pro 永久激活码 (MLP-XXXX-XXXX)
- *   node scripts/gen-keys.mjs single 20    # 生成 20 个单项解锁激活码 (ML1-XXXX-XXXX)
+ *   node scripts/gen-keys.mjs proplus 20   # 生成 20 个全站 PRO+ 激活码 (MLX-XXXX-XXXX)
+ *   node scripts/gen-keys.mjs pro 20       # 生成 20 个全站 Pro 激活码  (MLP-XXXX-XXXX)
+ *   node scripts/gen-keys.mjs single 20    # 生成 20 个单项解锁激活码   (ML1-XXXX-XXXX)
  *   VITE_LICENSE_SALT=你的自定义密钥 node scripts/gen-keys.mjs pro 50
  */
 import crypto from 'node:crypto';
@@ -19,7 +20,12 @@ const salt =
     ? process.env.VITE_LICENSE_SALT.trim()
     : DEFAULT_SALT;
 
-const prefix = tierArg === 'single' ? 'ML1' : 'MLP';
+const prefix =
+  tierArg === 'proplus' || tierArg === 'mlx'
+    ? 'MLX'
+    : tierArg === 'single'
+      ? 'ML1'
+      : 'MLP';
 
 function computeChecksum(pref, body4, secret) {
   const input = `${pref}:${body4}:${secret}`;
@@ -58,9 +64,13 @@ while (generated.size < countArg) {
   generated.add(`${prefix}-${body}-${sig}`);
 }
 
-console.log(
-  `# 麋鹿测评卡密列表 | 类型: ${prefix === 'MLP' ? '全站 Pro (¥19.9)' : '单项解锁 (¥9.9)'} | 数量: ${countArg}`
-);
+const label =
+  prefix === 'MLX'
+    ? '全站 PRO+ (¥39.9 · 含 X 18+版)'
+    : prefix === 'MLP'
+      ? '全站 Pro (¥19.9)'
+      : '单项解锁 (¥9.9)';
+console.log(`# 麋鹿测评卡密列表 | 类型: ${label} | 数量: ${countArg}`);
 for (const code of generated) {
   console.log(code);
 }

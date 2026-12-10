@@ -9,6 +9,8 @@ export const PRICING_CONFIG = {
   singlePrice: '¥9.9',
   proPrice: '¥19.9',
   proOriginalPrice: '¥49.5',
+  proPlusPrice: '¥39.9',
+  proPlusOriginalPrice: '¥89.0',
 
   /**
    * 自定义收款码图片路径（将你的微信/支付宝收款码分别放进 public/pay-wechat.png 和 public/pay-alipay.png 后改为 true）

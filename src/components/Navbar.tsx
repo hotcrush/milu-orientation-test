@@ -1,12 +1,13 @@
 import { ArrowLeft, ClockCounterClockwise, Crown } from '@phosphor-icons/react';
 
-export type ActiveModule = 'hub' | 'factor23' | 'milu' | 'bdsm' | 'sri' | 'couple';
+export type ActiveModule = 'hub' | 'factor23' | 'milu' | 'bdsm' | 'sri' | 'couple' | 'proplus';
 
 interface NavbarProps {
   activeModule: ActiveModule;
   isQuizRunning: boolean;
   historyCount: number;
   isPro: boolean;
+  isProPlus: boolean;
   onSelectModule: (mod: ActiveModule) => void;
   onOpenHistory: () => void;
   onOpenPaywall: () => void;
@@ -20,6 +21,7 @@ const NAV_TABS: { id: ActiveModule; label: string }[] = [
   { id: 'bdsm', label: '16维角色' },
   { id: 'sri', label: '性压抑' },
   { id: 'couple', label: '双人匹配' },
+  { id: 'proplus', label: 'PRO+ 18+' },
 ];
 
 export function Navbar({
@@ -27,6 +29,7 @@ export function Navbar({
   isQuizRunning,
   historyCount,
   isPro,
+  isProPlus,
   onSelectModule,
   onOpenHistory,
   onOpenPaywall,
@@ -120,7 +123,7 @@ export function Navbar({
                 }`}
               >
                 <Crown size={14} weight="fill" />
-                <span>{isPro ? 'Pro 已解锁' : '开通 Pro'}</span>
+                <span>{isProPlus ? 'PRO+ 已解锁' : isPro ? 'Pro · 升PRO+' : '开通 Pro'}</span>
               </button>
 
               <button

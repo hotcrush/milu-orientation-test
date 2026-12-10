@@ -7,6 +7,7 @@ import { HistoryDrawer } from './components/HistoryDrawer';
 import { LandingView } from './components/LandingView';
 import { Navbar, type ActiveModule } from './components/Navbar';
 import { PaywallModal } from './components/PaywallModal';
+import { ProPlusModuleView } from './components/proplus/ProPlusModuleView';
 import { QuizView } from './components/QuizView';
 import { ReportView } from './components/ReportView';
 import { SriModuleView } from './components/sri/SriModuleView';
@@ -14,6 +15,7 @@ import { SuiteHubView } from './components/SuiteHubView';
 import type { BdsmReport } from './data/bdsmModule';
 import type { CoupleMatchReport } from './data/coupleModule';
 import type { Factor23Report } from './data/factor23Module';
+import type { PurityReport } from './data/proPlusModule';
 import { getQuestionsByMode } from './data/questions';
 import type { SriReport } from './data/sriModule';
 import { calculateAssessmentReport } from './engine/scoring';
@@ -67,6 +69,7 @@ export default function App() {
   const [openedBdsmReport, setOpenedBdsmReport] = useState<BdsmReport | null>(null);
   const [openedSriReport, setOpenedSriReport] = useState<SriReport | null>(null);
   const [openedCoupleReport, setOpenedCoupleReport] = useState<CoupleMatchReport | null>(null);
+  const [openedPurityReport, setOpenedPurityReport] = useState<PurityReport | null>(null);
 
   // Unified Suite History
   const [history, setHistory] = useState<SuiteHistoryItem[]>(() => loadSuiteHistory());
@@ -129,6 +132,7 @@ export default function App() {
     if (mod === 'bdsm') setOpenedBdsmReport(null);
     if (mod === 'sri') setOpenedSriReport(null);
     if (mod === 'couple') setOpenedCoupleReport(null);
+    if (mod === 'proplus') setOpenedPurityReport(null);
     scrollToTop();
   };
 
@@ -204,6 +208,9 @@ export default function App() {
     } else if (item.kind === 'couple') {
       setOpenedCoupleReport(item.report);
       setActiveModule('couple');
+    } else if (item.kind === 'purity') {
+      setOpenedPurityReport(item.report);
+      setActiveModule('proplus');
     }
     scrollToTop();
   };
@@ -237,9 +244,10 @@ export default function App() {
         isQuizRunning={isMiluQuizRunning}
         historyCount={history.length}
         isPro={license.isPro}
+        isProPlus={license.isProPlus}
         onSelectModule={handleSelectModule}
         onOpenHistory={() => setHistoryOpen(true)}
-        onOpenPaywall={() => openPaywall('pro')}
+        onOpenPaywall={() => openPaywall(license.isPro ? 'proplus' : 'pro')}
         quizProgressText={
           isMiluQuizRunning ? `进度 ${answeredInMilu}/${activeQuestions.length}` : undefined
         }
@@ -417,6 +425,26 @@ export default function App() {
             setHistory(
               saveSuiteHistoryItem({
                 kind: 'couple',
+                id: report.id,
+                createdAt: report.createdAt,
+                report,
+              })
+            );
+          }}
+          onBackToHub={() => handleSelectModule('hub')}
+        />
+      )}
+
+      {activeModule === 'proplus' && (
+        <ProPlusModuleView
+          initialReport={openedPurityReport}
+          isProPlus={hasModuleAccess(license, 'proplus')}
+          onRequestUnlock={(reason) => openPaywall('proplus', reason)}
+          onCompletePurityReport={(report) => {
+            setOpenedPurityReport(report);
+            setHistory(
+              saveSuiteHistoryItem({
+                kind: 'purity',
                 id: report.id,
                 createdAt: report.createdAt,
                 report,

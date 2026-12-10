@@ -1,18 +1,17 @@
 import { PRICING_CONFIG } from '../config/pricing';
 
-export type UnlockScope = 'pro' | 'factor23' | 'milu' | 'bdsm' | 'couple';
+export type UnlockScope = 'pro' | 'proplus' | 'factor23' | 'milu' | 'bdsm' | 'couple';
 
 export interface LicenseState {
   isPro: boolean;
-  unlockedModules: Exclude<UnlockScope, 'pro'>[];
+  isProPlus: boolean;
+  unlockedModules: Exclude<UnlockScope, 'pro' | 'proplus'>[];
   activatedCodes: string[];
   updatedAt?: string;
 }
 
 const LICENSE_STORAGE_KEY = 'milu_license_state_v1';
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-
-// Can be overridden in Vercel Environment Variables via VITE_LICENSE_SALT
 const DEFAULT_SALT = 'MILU-2026-VELVET-SPECTRUM-V1';
 
 function getSalt(): string {
@@ -24,10 +23,6 @@ function getSalt(): string {
   }
 }
 
-/**
- * Deterministic 32-bit FNV-1a + avalanche hash producing 4 base32 checksum characters.
- * Must stay 100% identical to scripts/gen-keys.mjs.
- */
 export function computeKeyChecksum(prefix: string, body4: string, salt = getSalt()): string {
   const input = `${prefix}:${body4}:${salt}`;
   let h1 = 0x811c9dc5;
@@ -51,37 +46,38 @@ export function computeKeyChecksum(prefix: string, body4: string, salt = getSalt
 
 export interface KeyValidationResult {
   valid: boolean;
-  tier?: 'pro' | 'single';
+  tier?: 'proplus' | 'pro' | 'single';
   normalizedCode?: string;
   error?: string;
 }
 
 /**
- * Master owner/admin activation codes (always unlock full Pro)
+ * Master owner/admin activation codes (always unlock full PRO+ including all Pro modules)
  */
-const MASTER_PRO_CODES = new Set(['MLP-2FA2FA2FA']);
+const MASTER_PROPLUS_CODES = new Set(['MLP-2FA2FA2FA']);
 
 /**
  * Valid formats:
- * - Pro All-Access (¥19.9):  MLP-XXXX-XXXX
- * - Single Module  (¥9.9):   ML1-XXXX-XXXX
- * - Master Pro code:         MLP-2FA2FA2FA
+ * - PRO+ All-Access (¥39.9): MLX-XXXX-XXXX  (includes 18+ X-Edition + all Pro)
+ * - Pro All-Access  (¥19.9): MLP-XXXX-XXXX
+ * - Single Module   (¥9.9):  ML1-XXXX-XXXX
+ * - Master PRO+ code:        MLP-2FA2FA2FA
  */
 export function validateActivationCode(rawCode: string): KeyValidationResult {
   const normalized = rawCode.trim().toUpperCase().replace(/\s+/g, '');
-  if (MASTER_PRO_CODES.has(normalized)) {
+  if (MASTER_PROPLUS_CODES.has(normalized)) {
     return {
       valid: true,
-      tier: 'pro',
+      tier: 'proplus',
       normalizedCode: normalized,
     };
   }
 
-  const match = normalized.match(/^(MLP|ML1)-([A-Z2-9]{4})-([A-Z2-9]{4})$/);
+  const match = normalized.match(/^(MLX|MLP|ML1)-([A-Z2-9]{4})-([A-Z2-9]{4})$/);
   if (!match) {
     return {
       valid: false,
-      error: '激活码格式不正确，应为 MLP-XXXX-XXXX（全站 Pro）或 ML1-XXXX-XXXX（单项解锁）',
+      error: '激活码格式不正确，应为 MLX-XXXX-XXXX（PRO+）、MLP-XXXX-XXXX（Pro）或 ML1-XXXX-XXXX（单项）',
     };
   }
 
@@ -96,7 +92,7 @@ export function validateActivationCode(rawCode: string): KeyValidationResult {
 
   return {
     valid: true,
-    tier: prefix === 'MLP' ? 'pro' : 'single',
+    tier: prefix === 'MLX' ? 'proplus' : prefix === 'MLP' ? 'pro' : 'single',
     normalizedCode: normalized,
   };
 }
@@ -104,16 +100,19 @@ export function validateActivationCode(rawCode: string): KeyValidationResult {
 export function loadLicenseState(): LicenseState {
   try {
     const raw = localStorage.getItem(LICENSE_STORAGE_KEY);
-    if (!raw) return { isPro: false, unlockedModules: [], activatedCodes: [] };
-    const parsed = JSON.parse(raw) as LicenseState;
+    if (!raw) return { isPro: false, isProPlus: false, unlockedModules: [], activatedCodes: [] };
+    const parsed = JSON.parse(raw) as Partial<LicenseState>;
+    const activatedCodes = Array.isArray(parsed?.activatedCodes) ? parsed.activatedCodes : [];
+    const hasMaster = activatedCodes.some((c) => MASTER_PROPLUS_CODES.has(c));
     return {
-      isPro: Boolean(parsed?.isPro),
+      isPro: Boolean(parsed?.isPro) || Boolean(parsed?.isProPlus) || hasMaster,
+      isProPlus: Boolean(parsed?.isProPlus) || hasMaster,
       unlockedModules: Array.isArray(parsed?.unlockedModules) ? parsed.unlockedModules : [],
-      activatedCodes: Array.isArray(parsed?.activatedCodes) ? parsed.activatedCodes : [],
+      activatedCodes,
       updatedAt: parsed?.updatedAt,
     };
   } catch {
-    return { isPro: false, unlockedModules: [], activatedCodes: [] };
+    return { isPro: false, isProPlus: false, unlockedModules: [], activatedCodes: [] };
   }
 }
 
@@ -127,7 +126,7 @@ export function saveLicenseState(state: LicenseState): void {
 
 export function redeemActivationCode(
   rawCode: string,
-  targetModule?: Exclude<UnlockScope, 'pro'>
+  targetModule?: Exclude<UnlockScope, 'pro' | 'proplus'>
 ): { ok: boolean; state: LicenseState; message: string } {
   const current = loadLicenseState();
   const check = validateActivationCode(rawCode);
@@ -135,9 +134,10 @@ export function redeemActivationCode(
     return { ok: false, state: current, message: check.error ?? '无效激活码' };
   }
 
-  if (check.tier === 'pro') {
+  if (check.tier === 'proplus') {
     const next: LicenseState = {
       isPro: true,
+      isProPlus: true,
       unlockedModules: ['factor23', 'milu', 'bdsm', 'couple'],
       activatedCodes: Array.from(new Set([...current.activatedCodes, check.normalizedCode])),
       updatedAt: new Date().toISOString(),
@@ -146,15 +146,31 @@ export function redeemActivationCode(
     return {
       ok: true,
       state: next,
-      message: '已成功激活全站 Pro 永久通行证，全部完整版测评、双人对比与高清无水印海报已开放！',
+      message: '已成功激活全站 PRO+ 永久通行证（含 18+ X 进阶版、全部 Pro 完整测评与无水印海报）！',
     };
   }
 
-  // Single module unlock
-  const moduleToUnlock: Exclude<UnlockScope, 'pro'> = targetModule ?? 'factor23';
+  if (check.tier === 'pro') {
+    const next: LicenseState = {
+      isPro: true,
+      isProPlus: current.isProPlus,
+      unlockedModules: ['factor23', 'milu', 'bdsm', 'couple'],
+      activatedCodes: Array.from(new Set([...current.activatedCodes, check.normalizedCode])),
+      updatedAt: new Date().toISOString(),
+    };
+    saveLicenseState(next);
+    return {
+      ok: true,
+      state: next,
+      message: '已成功激活全站 Pro 永久通行证，全部常规完整版测评、双人对比与无水印海报已开放！',
+    };
+  }
+
+  const moduleToUnlock: Exclude<UnlockScope, 'pro' | 'proplus'> = targetModule ?? 'factor23';
   const nextModules = Array.from(new Set([...current.unlockedModules, moduleToUnlock]));
   const next: LicenseState = {
     isPro: current.isPro,
+    isProPlus: current.isProPlus,
     unlockedModules: nextModules,
     activatedCodes: Array.from(new Set([...current.activatedCodes, check.normalizedCode])),
     updatedAt: new Date().toISOString(),
@@ -172,6 +188,8 @@ export function hasModuleAccess(
   scope: UnlockScope
 ): boolean {
   if (!PRICING_CONFIG.enabled) return true;
+  if (license.isProPlus) return true;
+  if (scope === 'proplus') return false;
   if (license.isPro) return true;
   if (scope === 'pro') return false;
   return license.unlockedModules.includes(scope);

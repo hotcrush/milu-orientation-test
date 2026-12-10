@@ -1,6 +1,7 @@
 import type { BdsmReport } from '../data/bdsmModule';
 import type { CoupleMatchReport } from '../data/coupleModule';
 import type { Factor23Report } from '../data/factor23Module';
+import type { PurityReport } from '../data/proPlusModule';
 import type { SriReport } from '../data/sriModule';
 import type { AssessmentReport, DraftSession } from '../types/assessment';
 
@@ -9,7 +10,8 @@ export type SuiteHistoryItem =
   | { kind: 'milu'; id: string; createdAt: string; report: AssessmentReport }
   | { kind: 'bdsm'; id: string; createdAt: string; report: BdsmReport }
   | { kind: 'sri'; id: string; createdAt: string; report: SriReport }
-  | { kind: 'couple'; id: string; createdAt: string; report: CoupleMatchReport };
+  | { kind: 'couple'; id: string; createdAt: string; report: CoupleMatchReport }
+  | { kind: 'purity'; id: string; createdAt: string; report: PurityReport };
 
 const DRAFT_KEY = 'milu_preference_draft_v2';
 const LEGACY_HISTORY_KEY = 'milu_preference_history_v2';

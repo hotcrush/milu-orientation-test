@@ -27,6 +27,7 @@ interface PaywallModalProps {
 }
 
 const SCOPE_LABELS: Record<UnlockScope, string> = {
+  proplus: 'PRO+ 18+ 成人进阶版（含全站 Pro）',
   pro: '全站 Pro 永久通行证',
   factor23: 'A–W 23 维 69 题完整版',
   milu: '麋鹿八维 48 题完整版',
@@ -35,10 +36,10 @@ const SCOPE_LABELS: Record<UnlockScope, string> = {
 };
 
 const PRO_PERKS = [
-  '解锁 A–W 23 维 69 题完整版 & 麋鹿 48 题完整版',
-  '解锁 BDSM 16 维完整角色谱 & 双人愿望清单匹配',
-  '解锁 P2P 双人 23 维叠加星芒雷达对比',
-  '永久免费导出小红书 / 抖音 / X 高清无水印海报',
+  '全站 5 大完整版（69题 / 48题 / BDSM / 双人匹配）',
+  'P2P 双人叠加星芒雷达 & 全平台无水印海报',
+  'PRO+ 专属：18+ 成人 60 题体验纯洁度测评（X 双语海报）',
+  'PRO+ 专属：45 张三档热度双人真心话 / 指令抽卡',
 ];
 
 export function PaywallModal({
@@ -49,7 +50,9 @@ export function PaywallModal({
   onClose,
   onLicenseUpdated,
 }: PaywallModalProps) {
-  const [selectedPlan, setSelectedPlan] = useState<'pro' | 'single'>('pro');
+  const [selectedPlan, setSelectedPlan] = useState<'proplus' | 'pro' | 'single'>(
+    targetScope === 'proplus' ? 'proplus' : 'pro'
+  );
   const [payMethod, setPayMethod] = useState<'wechat' | 'alipay'>('wechat');
   const [codeInput, setCodeInput] = useState('');
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
@@ -57,16 +60,16 @@ export function PaywallModal({
   useEffect(() => {
     if (!open) return;
     setFeedback(null);
-    setSelectedPlan('pro');
+    setSelectedPlan(targetScope === 'proplus' ? 'proplus' : 'pro');
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  }, [open, targetScope, onClose]);
 
-  const targetModule: Exclude<UnlockScope, 'pro'> =
-    targetScope === 'pro' ? 'factor23' : targetScope;
+  const targetModule: Exclude<UnlockScope, 'pro' | 'proplus'> =
+    targetScope === 'pro' || targetScope === 'proplus' ? 'factor23' : targetScope;
 
   const handleRedeem = (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,7 +89,11 @@ export function PaywallModal({
   };
 
   const activePrice =
-    selectedPlan === 'pro' ? PRICING_CONFIG.proPrice : PRICING_CONFIG.singlePrice;
+    selectedPlan === 'proplus'
+      ? PRICING_CONFIG.proPlusPrice
+      : selectedPlan === 'pro'
+        ? PRICING_CONFIG.proPrice
+        : PRICING_CONFIG.singlePrice;
   const hasQr =
     payMethod === 'wechat'
       ? PRICING_CONFIG.hasCustomWechatQr
@@ -120,7 +127,11 @@ export function PaywallModal({
               <div className="flex items-center gap-2">
                 <Crown size={20} weight="fill" className="text-[#FDE6C4]" />
                 <h2 className="font-editorial text-base font-semibold text-[#FDF6F8] sm:text-lg">
-                  {license.isPro ? 'Pro 永久权益已激活' : '解锁完整版与 Pro 权益'}
+                  {license.isProPlus
+                    ? 'PRO+ 全部权益已激活'
+                    : license.isPro
+                      ? '升级 PRO+ 解锁 18+ X 进阶版'
+                      : '解锁完整版与 Pro / PRO+ 权益'}
                 </h2>
               </div>
               <button
@@ -135,14 +146,14 @@ export function PaywallModal({
 
             {/* Body */}
             <div className="flex-1 overflow-y-auto p-5 sm:p-6">
-              {license.isPro ? (
+              {license.isProPlus ? (
                 <div className="rounded-2xl border border-[#FDE6C4]/35 bg-[#FDE6C4]/10 p-6 text-center">
                   <CheckCircle size={40} weight="fill" className="mx-auto text-[#FDE6C4]" />
                   <h3 className="font-editorial mt-3 text-xl font-semibold text-[#FDF6F8]">
-                    全站 Pro 永久通行证已生效
+                    全站 PRO+ 永久通行证已生效
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#DFC6CE] sm:text-sm">
-                    本机浏览器已永久解锁全部 5 项完整版测评、P2P 双人叠加雷达与全部高清无水印海报导出权限。
+                    本机浏览器已永久解锁全站所有完整版测评、PRO+ 18+ X 进阶版（60 题体验纯洁度 &amp; 45 张双人高能抽卡）及全部无水印海报。
                   </p>
                 </div>
               ) : (
@@ -153,35 +164,55 @@ export function PaywallModal({
                     </div>
                   )}
 
-                  {/* Pricing Cards */}
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {/* 3-Tier Pricing Cards */}
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedPlan('proplus')}
+                      className={`relative flex flex-col items-start rounded-2xl border p-4 text-left transition ${
+                        selectedPlan === 'proplus'
+                          ? 'border-[#FDE6C4] bg-gradient-to-br from-[#4A1229]/95 to-[#1A0C14] shadow-[0_12px_32px_rgba(212,69,110,0.34)]'
+                          : 'border-[#F5D6DF]/14 bg-white/[0.03] hover:border-[#D4456E]/45'
+                      }`}
+                    >
+                      <span className="rounded-full bg-[#FDE6C4] px-2.5 py-0.5 text-[10px] font-bold text-[#1B110C]">
+                        PRO+ · 含 18+ X 版
+                      </span>
+                      <div className="mt-2.5 flex w-full items-baseline justify-between gap-1">
+                        <span className="font-editorial text-sm font-semibold text-[#FDF6F8]">
+                          PRO+ 全站永久
+                        </span>
+                        <span className="tabular-nums text-xl font-bold text-[#FDE6C4]">
+                          {PRICING_CONFIG.proPlusPrice}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-[11px] leading-relaxed text-[#D8BFC7]">
+                        全站 Pro + 18+ 60题纯洁度 &amp; 45张高能抽卡
+                      </p>
+                    </button>
+
                     <button
                       type="button"
                       onClick={() => setSelectedPlan('pro')}
                       className={`relative flex flex-col items-start rounded-2xl border p-4 text-left transition ${
                         selectedPlan === 'pro'
-                          ? 'border-[#FDE6C4] bg-gradient-to-br from-[#3D1125]/90 to-[#1A0C14] shadow-[0_12px_32px_rgba(212,69,110,0.28)]'
+                          ? 'border-[#E56389] bg-[#D4456E]/22'
                           : 'border-[#F5D6DF]/14 bg-white/[0.03] hover:border-[#D4456E]/45'
                       }`}
                     >
-                      <span className="rounded-full bg-[#FDE6C4] px-2.5 py-0.5 text-[10px] font-bold text-[#1B110C]">
-                        最划算 · 一次买断
+                      <span className="rounded-full bg-[#D4456E] px-2.5 py-0.5 text-[10px] font-semibold text-white">
+                        人气推荐
                       </span>
-                      <div className="mt-2.5 flex w-full items-baseline justify-between">
-                        <span className="font-editorial text-base font-semibold text-[#FDF6F8]">
-                          全站 Pro 永久解锁
+                      <div className="mt-2.5 flex w-full items-baseline justify-between gap-1">
+                        <span className="font-editorial text-sm font-semibold text-[#FDF6F8]">
+                          全站 Pro 永久
                         </span>
-                        <div className="flex items-baseline gap-1.5">
-                          <span className="tabular-nums text-xs text-[#9E828C] line-through">
-                            {PRICING_CONFIG.proOriginalPrice}
-                          </span>
-                          <span className="tabular-nums text-2xl font-bold text-[#FDE6C4]">
-                            {PRICING_CONFIG.proPrice}
-                          </span>
-                        </div>
+                        <span className="tabular-nums text-xl font-bold text-[#FDF6F8]">
+                          {PRICING_CONFIG.proPrice}
+                        </span>
                       </div>
-                      <p className="mt-1.5 text-xs text-[#D8BFC7]">
-                        全站 5 大完整版 + P2P 双人叠加 + 无水印高清海报
+                      <p className="mt-1.5 text-[11px] leading-relaxed text-[#C4A6B1]">
+                        常规 5 大完整版 + 双人叠加 + 无水印海报
                       </p>
                     </button>
 
@@ -195,18 +226,18 @@ export function PaywallModal({
                       }`}
                     >
                       <span className="rounded-full border border-[#F5D6DF]/20 bg-white/8 px-2.5 py-0.5 text-[10px] font-medium text-[#F5D6DF]">
-                        单模块永久版
+                        单项买断
                       </span>
-                      <div className="mt-2.5 flex w-full items-baseline justify-between">
-                        <span className="font-editorial text-base font-semibold text-[#FDF6F8]">
+                      <div className="mt-2.5 flex w-full items-baseline justify-between gap-1">
+                        <span className="font-editorial text-sm font-semibold text-[#FDF6F8]">
                           单项解锁
                         </span>
-                        <span className="tabular-nums text-2xl font-bold text-[#FDF6F8]">
+                        <span className="tabular-nums text-xl font-bold text-[#FDF6F8]">
                           {PRICING_CONFIG.singlePrice}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-xs text-[#C4A6B1]">
-                        仅永久解锁「{SCOPE_LABELS[targetModule]}」
+                      <p className="mt-1.5 text-[11px] leading-relaxed text-[#C4A6B1]">
+                        仅解锁「{SCOPE_LABELS[targetModule]}」
                       </p>
                     </button>
                   </div>
@@ -305,8 +336,9 @@ export function PaywallModal({
                           <span>第二步：输入激活码立即解锁</span>
                         </div>
                         <p className="mt-1.5 text-[11px] leading-relaxed text-[#B89BA5]">
-                          全站 Pro 码以 <code className="text-[#FDE6C4]">MLP-</code> 开头，单项码以{' '}
-                          <code className="text-[#F7C5D3]">ML1-</code> 开头，激活后永久保存于当前浏览器。
+                          PRO+ 码以 <code className="text-[#FDE6C4]">MLX-</code> 开头，Pro 码以{' '}
+                          <code className="text-[#F7C5D3]">MLP-</code> 开头，单项码以{' '}
+                          <code className="text-[#E8CDD6]">ML1-</code> 开头，激活后永久有效。
                         </p>
 
                         <input

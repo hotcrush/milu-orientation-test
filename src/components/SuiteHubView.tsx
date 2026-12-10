@@ -2,6 +2,7 @@ import {
   ArrowDown,
   ArrowRight,
   Crown,
+  Fire,
   Flame,
   Heart,
   Keyhole,
@@ -80,6 +81,16 @@ const SUITE_MODULES: {
       '双方各自匿名勾选 30 项亲密愿望，系统仅揭晓彼此都心动的交集清单，任意一方选择不考虑的项目彻底隐藏保密。',
     highlights: ['单方拒绝隐藏', '同机 / 口令匹配', '双人契合海报'],
   },
+  {
+    id: 'proplus',
+    number: '06',
+    badge: '18+ · X 专属',
+    title: 'PRO+ 成人进阶版（纯洁度 60 题 & 45 张高能抽卡）',
+    meta: '仅限 X / 海外成人受众 · 60 题纯洁度分 + 45 张双人抽卡 + X 16:9 双语海报',
+    description:
+      '包含更直球的 60 题成人体验纯洁度测试（0–100 分 + 6 维分布）以及 45 张微辣/辛辣/高能三档双人真心话与互动指令抽卡。',
+    highlights: ['60 题纯洁度分', '45 张高能抽卡', 'X 16:9 双语海报'],
+  },
 ];
 
 function ModuleIcon({ id }: { id: Exclude<ActiveModule, 'hub'> }) {
@@ -94,6 +105,8 @@ function ModuleIcon({ id }: { id: Exclude<ActiveModule, 'hub'> }) {
       return <Keyhole size={20} weight="duotone" />;
     case 'couple':
       return <Heart size={20} weight="duotone" />;
+    case 'proplus':
+      return <Fire size={20} weight="duotone" />;
   }
 }
 
@@ -131,7 +144,7 @@ export function SuiteHubView({
           </h1>
 
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#C9AEB8] sm:text-base">
-            收录 5 套亲密关系与性心理探索工具，涵盖多维偏好雷达、角色浓度排行、压抑指数评估与双人匿名匹配。全程本地运算，支持生成多平台分享海报。
+            收录 6 套亲密关系与性心理探索工具，涵盖多维偏好雷达、角色浓度排行、压抑指数评估、双人匿名匹配与 18+ X 进阶版。全程本地运算，支持多平台分享海报。
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -140,7 +153,7 @@ export function SuiteHubView({
               onClick={scrollToModules}
               className="velvet-glow-btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 py-3.5 text-sm font-semibold text-white transition active:scale-[0.98]"
             >
-              <span>浏览全部 5 项测评</span>
+              <span>浏览全部 6 项测评</span>
               <ArrowDown size={16} weight="bold" />
             </button>
 
@@ -176,7 +189,7 @@ export function SuiteHubView({
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D090C]/80 via-transparent to-[#D4456E]/10" />
               <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F5D6DF]/15 bg-[#0D090C]/70 px-4 py-2.5 text-xs text-[#EAD3DA] backdrop-blur-md">
-                <span>5 套独立测评 · 支持手机端 &amp; 高清海报</span>
+                <span>6 套独立测评 · 支持手机端 &amp; 高清海报</span>
                 <span className="inline-flex items-center gap-1 font-medium text-[#F291AD]">
                   <LockKey size={14} weight="duotone" />
                   <span>纯前端零上传</span>
@@ -195,7 +208,7 @@ export function SuiteHubView({
               全部测评项目
             </h2>
             <p className="mt-2 text-sm text-[#BDA0AA]">
-              五项独立测评自由选择，结果统一保存在本机「历史记录」中。
+              六项独立测评自由选择，结果统一保存在本机「历史记录」中。
             </p>
           </div>
         </div>
@@ -205,13 +218,17 @@ export function SuiteHubView({
             const tierNote =
               mod.id === 'sri'
                 ? '免费开放'
-                : mod.id === 'factor23' || mod.id === 'milu'
-                  ? hasModuleAccess(license, mod.id)
-                    ? '完整版已解锁'
-                    : '快速版免费 · 完整版 Pro'
-                  : hasModuleAccess(license, mod.id)
-                    ? '已解锁'
-                    : 'Pro / ¥9.9';
+                : mod.id === 'proplus'
+                  ? hasModuleAccess(license, 'proplus')
+                    ? 'PRO+ 已解锁'
+                    : 'PRO+ ¥39.9'
+                  : mod.id === 'factor23' || mod.id === 'milu'
+                    ? hasModuleAccess(license, mod.id)
+                      ? '完整版已解锁'
+                      : '快速版免费 · 完整版 Pro'
+                    : hasModuleAccess(license, mod.id)
+                      ? '已解锁'
+                      : 'Pro / ¥9.9';
 
             return (
               <button

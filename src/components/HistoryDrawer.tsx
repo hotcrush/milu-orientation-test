@@ -61,6 +61,12 @@ function describeItem(item: SuiteHistoryItem): {
         subBadge: `契合 ${item.report.compatibilityScore}%`,
         headline: `${item.report.nameA} × ${item.report.nameB} · ${item.report.tierTitle}`,
       };
+    case 'purity':
+      return {
+        moduleBadge: 'PRO+ 纯洁度',
+        subBadge: `${item.report.purityScore}/100 分`,
+        headline: item.report.tierTitle,
+      };
   }
 }
 
