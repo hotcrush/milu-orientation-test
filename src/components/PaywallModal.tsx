@@ -36,10 +36,10 @@ const SCOPE_LABELS: Record<UnlockScope, string> = {
 };
 
 const PRO_PERKS = [
-  '全站 5 大完整版（69题 / 48题 / BDSM / 双人匹配）',
+  '全站 5 大常规完整版（69题 / 48题 / BDSM / 双人匹配）',
   'P2P 双人叠加星芒雷达 & 全平台无水印海报',
-  'PRO+ 专属：18+ 成人 60 题体验纯洁度测评（X 双语海报）',
-  'PRO+ 专属：45 张三档热度双人真心话 / 指令抽卡',
+  'PRO+ 专属 5 项 18+ 测试（纯洁度 / 12维情趣 / 双控 / 暗黑化学）',
+  'PRO+ 专属 45 张三档高能抽卡 & 全套 X 16:9 双语海报',
 ];
 
 export function PaywallModal({
@@ -153,7 +153,7 @@ export function PaywallModal({
                     全站 PRO+ 永久通行证已生效
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#DFC6CE] sm:text-sm">
-                    本机浏览器已永久解锁全站所有完整版测评、PRO+ 18+ X 进阶版（60 题体验纯洁度 &amp; 45 张双人高能抽卡）及全部无水印海报。
+                    本机浏览器已永久解锁全站所有完整版测评、PRO+ 18+ 五项进阶测评（60 题纯洁度 / 12 维情趣雷达 / 油门×刹车双控 / 暗黑依恋化学 / 45 张高能抽卡）及全部无水印海报。
                   </p>
                 </div>
               ) : (
@@ -187,7 +187,7 @@ export function PaywallModal({
                         </span>
                       </div>
                       <p className="mt-1.5 text-[11px] leading-relaxed text-[#D8BFC7]">
-                        全站 Pro + 18+ 60题纯洁度 &amp; 45张高能抽卡
+                        全站 Pro + 18+ 五项进阶测评（144 题 + 45 张抽卡）
                       </p>
                     </button>
 
