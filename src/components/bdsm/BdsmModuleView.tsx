@@ -22,12 +22,16 @@ import { SuitePosterModal } from '../SuitePosterModal';
 
 interface BdsmModuleViewProps {
   initialReport?: BdsmReport | null;
+  isUnlocked: boolean;
+  onRequestUnlock: () => void;
   onCompleteReport: (report: BdsmReport) => void;
   onBackToHub: () => void;
 }
 
 export function BdsmModuleView({
   initialReport,
+  isUnlocked,
+  onRequestUnlock,
   onCompleteReport,
   onBackToHub,
 }: BdsmModuleViewProps) {
@@ -164,10 +168,16 @@ export function BdsmModuleView({
           <div className="mt-8 flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={() => setStage('quiz')}
+              onClick={() => {
+                if (!isUnlocked) {
+                  onRequestUnlock();
+                  return;
+                }
+                setStage('quiz');
+              }}
               className="velvet-glow-btn inline-flex flex-1 items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition active:scale-[0.98] sm:flex-none"
             >
-              <span>开始 36 题角色测评</span>
+              <span>{isUnlocked ? '开始 36 题角色测评' : '解锁并开始 36 题测评（¥9.9 / Pro）'}</span>
               <ArrowRight size={17} weight="bold" />
             </button>
           </div>

@@ -6,6 +6,7 @@ import { Factor23ModuleView } from './components/factor23/Factor23ModuleView';
 import { HistoryDrawer } from './components/HistoryDrawer';
 import { LandingView } from './components/LandingView';
 import { Navbar, type ActiveModule } from './components/Navbar';
+import { PaywallModal } from './components/PaywallModal';
 import { QuizView } from './components/QuizView';
 import { ReportView } from './components/ReportView';
 import { SriModuleView } from './components/sri/SriModuleView';
@@ -40,6 +41,12 @@ import {
   type P2PChallengePayload,
   type P2PFactor23Payload,
 } from './utils/p2pShare';
+import {
+  hasModuleAccess,
+  loadLicenseState,
+  type LicenseState,
+  type UnlockScope,
+} from './utils/license';
 
 type MiluSubView = 'landing' | 'quiz' | 'report';
 
@@ -64,6 +71,18 @@ export default function App() {
   // Unified Suite History
   const [history, setHistory] = useState<SuiteHistoryItem[]>(() => loadSuiteHistory());
   const [historyOpen, setHistoryOpen] = useState(false);
+
+  // Paid / License State
+  const [license, setLicense] = useState<LicenseState>(() => loadLicenseState());
+  const [paywallOpen, setPaywallOpen] = useState(false);
+  const [paywallScope, setPaywallScope] = useState<UnlockScope>('pro');
+  const [paywallReason, setPaywallReason] = useState<string | undefined>(undefined);
+
+  const openPaywall = (scope: UnlockScope, reason?: string) => {
+    setPaywallScope(scope);
+    setPaywallReason(reason);
+    setPaywallOpen(true);
+  };
 
   // Incoming P2P Challenge from URL hash (#p2p=...)
   const [p2pChallenge, setP2PChallenge] = useState<P2PChallengePayload | null>(() =>
@@ -114,6 +133,13 @@ export default function App() {
   };
 
   const handleStartNewMilu = () => {
+    if (mode === 'full' && !hasModuleAccess(license, 'milu')) {
+      openPaywall(
+        'milu',
+        '麋鹿八维 48 题完整深度版需解锁单项（¥9.9）或全站 Pro（¥19.9）；24 题快速体验版可免费直接作答。'
+      );
+      return;
+    }
     setAnswers({});
     setCurrentIndex(0);
     setActiveMiluReport(null);
@@ -210,8 +236,10 @@ export default function App() {
         activeModule={activeModule}
         isQuizRunning={isMiluQuizRunning}
         historyCount={history.length}
+        isPro={license.isPro}
         onSelectModule={handleSelectModule}
         onOpenHistory={() => setHistoryOpen(true)}
+        onOpenPaywall={() => openPaywall('pro')}
         quizProgressText={
           isMiluQuizRunning ? `进度 ${answeredInMilu}/${activeQuestions.length}` : undefined
         }
@@ -261,6 +289,7 @@ export default function App() {
       {activeModule === 'hub' && (
         <SuiteHubView
           draft={draft}
+          license={license}
           onEnterModule={handleSelectModule}
           onResumeMiluDraft={handleResumeMiluDraft}
         />
@@ -272,6 +301,9 @@ export default function App() {
           incomingPartner={
             p2pChallenge?.kind === 'factor23' ? p2pChallenge : null
           }
+          isFullUnlocked={hasModuleAccess(license, 'factor23')}
+          isCoupleUnlocked={hasModuleAccess(license, 'couple')}
+          onRequestUnlock={(scope, reason) => openPaywall(scope, reason)}
           onSetPartner={(partner: P2PFactor23Payload) => setP2PChallenge(partner)}
           onCompleteReport={(report) => {
             setOpenedFactor23Report(report);
@@ -293,6 +325,7 @@ export default function App() {
           selectedMode={mode}
           selectedGender={gender}
           draft={draft}
+          isFullUnlocked={hasModuleAccess(license, 'milu')}
           onSelectMode={setMode}
           onSelectGender={setGender}
           onStartNew={handleStartNewMilu}
@@ -314,6 +347,13 @@ export default function App() {
       {activeModule === 'milu' && miluView === 'report' && activeMiluReport && (
         <ReportView
           report={activeMiluReport}
+          canExportHd={hasModuleAccess(license, 'milu')}
+          onRequestUnlock={() =>
+            openPaywall(
+              'milu',
+              '导出多平台高清无水印海报需解锁单项（¥9.9）或全站 Pro（¥19.9）。'
+            )
+          }
           onRetake={handleStartNewMilu}
           onBackHome={() => handleSelectModule('hub')}
         />
@@ -322,6 +362,13 @@ export default function App() {
       {activeModule === 'bdsm' && (
         <BdsmModuleView
           initialReport={openedBdsmReport}
+          isUnlocked={hasModuleAccess(license, 'bdsm')}
+          onRequestUnlock={() =>
+            openPaywall(
+              'bdsm',
+              'BDSM 16 维完整角色谱（36 题 + 全榜排行海报）需解锁单项（¥9.9）或全站 Pro（¥19.9）。'
+            )
+          }
           onCompleteReport={(report) => {
             setOpenedBdsmReport(report);
             setHistory(
@@ -358,6 +405,13 @@ export default function App() {
       {activeModule === 'couple' && (
         <CoupleModuleView
           initialReport={openedCoupleReport}
+          isUnlocked={hasModuleAccess(license, 'couple')}
+          onRequestUnlock={() =>
+            openPaywall(
+              'couple',
+              '双人愿望清单匹配（同机接力 / 异地口令 + 双人契合海报）需解锁单项（¥9.9）或全站 Pro（¥19.9）。'
+            )
+          }
           onCompleteReport={(report) => {
             setOpenedCoupleReport(report);
             setHistory(
@@ -380,6 +434,15 @@ export default function App() {
         onSelectItem={handleSelectHistoryItem}
         onDeleteItem={handleDeleteHistoryItem}
         onClearAll={handleClearAllHistory}
+      />
+
+      <PaywallModal
+        open={paywallOpen}
+        targetScope={paywallScope}
+        reasonText={paywallReason}
+        license={license}
+        onClose={() => setPaywallOpen(false)}
+        onLicenseUpdated={setLicense}
       />
     </div>
   );

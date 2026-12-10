@@ -24,6 +24,8 @@ import { SensualMatrixCard } from './charts/SensualMatrixCard';
 
 interface ReportViewProps {
   report: AssessmentReport;
+  canExportHd: boolean;
+  onRequestUnlock: () => void;
   onRetake: () => void;
   onBackHome: () => void;
 }
@@ -35,7 +37,13 @@ const GENDER_LABEL: Record<AssessmentReport['gender'], string> = {
   undisclosed: '未指定',
 };
 
-export function ReportView({ report, onRetake, onBackHome }: ReportViewProps) {
+export function ReportView({
+  report,
+  canExportHd,
+  onRequestUnlock,
+  onRetake,
+  onBackHome,
+}: ReportViewProps) {
   const [selectedDim, setSelectedDim] = useState<DimensionKey | null>(null);
   const [copied, setCopied] = useState(false);
   const [showAnswers, setShowAnswers] = useState(false);
@@ -444,6 +452,8 @@ export function ReportView({ report, onRetake, onBackHome }: ReportViewProps) {
         headline={`${report.archetype.deerName} · ${report.archetype.title}（${report.archetype.roleTag}）`}
         highlights={report.archetype.tags.join(' / ')}
         filenamePrefix={`麋鹿性偏好-${report.archetype.deerName}`}
+        canExportHd={canExportHd}
+        onRequestUnlock={onRequestUnlock}
         buildChallengeUrl={buildChallengeUrl}
         renderPoster={renderViralPoster}
         onClose={() => setPosterOpen(false)}

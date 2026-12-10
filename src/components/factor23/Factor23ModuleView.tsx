@@ -36,6 +36,9 @@ import { Radar23Chart } from './Radar23Chart';
 interface Factor23ModuleViewProps {
   initialReport?: Factor23Report | null;
   incomingPartner?: P2PFactor23Payload | null;
+  isFullUnlocked: boolean;
+  isCoupleUnlocked: boolean;
+  onRequestUnlock: (scope: 'factor23' | 'couple', reason: string) => void;
   onSetPartner?: (partner: P2PFactor23Payload) => void;
   onCompleteReport: (report: Factor23Report) => void;
   onBackToHub: () => void;
@@ -63,6 +66,9 @@ function loadF23Draft(): Factor23Draft | null {
 export function Factor23ModuleView({
   initialReport,
   incomingPartner = null,
+  isFullUnlocked,
+  isCoupleUnlocked,
+  onRequestUnlock,
   onSetPartner,
   onCompleteReport,
   onBackToHub,
@@ -176,6 +182,13 @@ export function Factor23ModuleView({
   };
 
   const handleStartFresh = (targetMode: 'full69' | 'quick23') => {
+    if (targetMode === 'full69' && !isFullUnlocked) {
+      onRequestUnlock(
+        'factor23',
+        'A–W 23 维 69 题完整版需解锁单项（¥9.9）或全站 Pro（¥19.9）；23 题极速版可免费直接体验。'
+      );
+      return;
+    }
     setMode(targetMode);
     setAnswers({});
     setCurrentIdx(0);
@@ -292,7 +305,7 @@ export function Factor23ModuleView({
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold text-[#FDF6F8]">69 题经典完整版</span>
                 <span className="rounded-full bg-[#D4456E] px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                  23 因子 × 3 题
+                  {isFullUnlocked ? '23 因子 × 3 题' : 'Pro / ¥9.9'}
                 </span>
               </div>
               <p className="mt-1.5 text-xs text-[#C4A6B1]">
@@ -312,7 +325,7 @@ export function Factor23ModuleView({
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold text-[#FDF6F8]">23 题极速体验版</span>
                 <span className="rounded-full border border-[#F5D6DF]/20 bg-white/8 px-2.5 py-0.5 text-[11px] font-medium text-[#F5D6DF]">
-                  23 因子 × 1 题
+                  免费体验
                 </span>
               </div>
               <p className="mt-1.5 text-xs text-[#C4A6B1]">
@@ -327,7 +340,13 @@ export function Factor23ModuleView({
               onClick={() => handleStartFresh(mode)}
               className="velvet-glow-btn inline-flex flex-1 items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition active:scale-[0.98] sm:flex-none"
             >
-              <span>{mode === 'full69' ? '开始 69 题完整版测试' : '开始 23 题极速版测试'}</span>
+              <span>
+                {mode === 'full69'
+                  ? isFullUnlocked
+                    ? '开始 69 题完整版测试'
+                    : '解锁并开始 69 题完整版'
+                  : '免费开始 23 题极速版测试'}
+              </span>
               <ArrowRight size={17} weight="bold" />
             </button>
 
@@ -673,6 +692,13 @@ export function Factor23ModuleView({
         <DualRadar23Card
           myReport={report}
           incomingPartner={activePartner}
+          isUnlocked={isCoupleUnlocked}
+          onRequestUnlock={() =>
+            onRequestUnlock(
+              'couple',
+              'P2P 双人 23 维叠加星芒雷达对比属于 Pro / 双人模块权益，解锁后立即查看契合度与互补火花。'
+            )
+          }
           onSetPartner={handleSetPartner}
         />
 
@@ -824,6 +850,13 @@ export function Factor23ModuleView({
         headline={report.headline}
         highlights={summarizeTopFactors(report.topFactors)}
         filenamePrefix={`23维星芒-${report.topFactors[0]?.name ?? '结果'}`}
+        canExportHd={isFullUnlocked}
+        onRequestUnlock={() =>
+          onRequestUnlock(
+            'factor23',
+            '导出小红书 / 抖音 / X 高清无水印海报需解锁单项（¥9.9）或全站 Pro（¥19.9）。'
+          )
+        }
         buildChallengeUrl={buildChallengeUrl}
         renderPoster={renderViralPoster}
         onClose={() => setPosterOpen(false)}

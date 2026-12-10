@@ -16,6 +16,7 @@ interface LandingViewProps {
   selectedMode: TestMode;
   selectedGender: GenderIdentity;
   draft: DraftSession | null;
+  isFullUnlocked: boolean;
   onSelectMode: (mode: TestMode) => void;
   onSelectGender: (gender: GenderIdentity) => void;
   onStartNew: () => void;
@@ -33,6 +34,7 @@ export function LandingView({
   selectedMode,
   selectedGender,
   draft,
+  isFullUnlocked,
   onSelectMode,
   onSelectGender,
   onStartNew,
@@ -85,7 +87,7 @@ export function LandingView({
                   <div className="flex w-full items-center justify-between">
                     <span className="text-sm font-semibold text-[#FDF6F8]">完整深度版</span>
                     <span className="tabular-nums rounded-full bg-[#D4456E] px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                      {fullTotal} 题
+                      {isFullUnlocked ? `${fullTotal} 题` : `${fullTotal} 题 · Pro`}
                     </span>
                   </div>
                   <span className="mt-1.5 text-xs text-[#C4A6B1]">
@@ -105,7 +107,7 @@ export function LandingView({
                   <div className="flex w-full items-center justify-between">
                     <span className="text-sm font-semibold text-[#FDF6F8]">快速体验版</span>
                     <span className="tabular-nums rounded-full border border-[#F5D6DF]/20 bg-white/8 px-2.5 py-0.5 text-[11px] font-medium text-[#F5D6DF]">
-                      {quickTotal} 题
+                      {quickTotal} 题 · 免费
                     </span>
                   </div>
                   <span className="mt-1.5 text-xs text-[#C4A6B1]">
@@ -148,7 +150,13 @@ export function LandingView({
                 onClick={onStartNew}
                 className="velvet-glow-btn inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3.5 text-sm font-semibold text-white transition active:scale-[0.98] sm:flex-none sm:px-8"
               >
-                <span>{selectedMode === 'full' ? '开始完整版测评' : '开始快速版测评'}</span>
+                <span>
+                  {selectedMode === 'full'
+                    ? isFullUnlocked
+                      ? '开始完整版测评'
+                      : '解锁并开始完整版（¥9.9 / Pro）'
+                    : '免费开始快速版测评'}
+                </span>
                 <ArrowRight size={17} weight="bold" />
               </button>
 

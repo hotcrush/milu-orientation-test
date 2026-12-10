@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import {
   Check,
   Copy,
+  Crown,
   DownloadSimple,
   ImageSquare,
   Link as LinkIcon,
+  LockSimple,
   PaperPlaneTilt,
   ShareNetwork,
   Sparkle,
@@ -30,6 +32,8 @@ interface ViralShareModalProps {
   headline: string;
   highlights: string;
   filenamePrefix: string;
+  canExportHd: boolean;
+  onRequestUnlock: () => void;
   buildChallengeUrl: (nickname: string) => string;
   renderPoster: (params: {
     format: PosterFormatId;
@@ -51,6 +55,8 @@ export function ViralShareModal({
   headline,
   highlights,
   filenamePrefix,
+  canExportHd,
+  onRequestUnlock,
   buildChallengeUrl,
   renderPoster,
   onClose,
@@ -437,34 +443,48 @@ export function ViralShareModal({
 
                 {/* Primary Download / Native Share Footer */}
                 <div className="safe-pb space-y-2 border-t border-[#F5D6DF]/10 pt-3">
-                  <button
-                    type="button"
-                    disabled={!posterUrl || isGenerating}
-                    onClick={handleDownload}
-                    className="velvet-glow-btn flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold text-white transition active:scale-[0.98] disabled:opacity-50"
-                  >
-                    {downloadDone ? (
-                      <>
-                        <Check size={18} weight="bold" />
-                        <span>已保存 {formatMeta.label} 高清海报 ({formatMeta.ratio})</span>
-                      </>
-                    ) : (
-                      <>
-                        <DownloadSimple size={18} weight="bold" />
-                        <span>一键保存 {formatMeta.label} 高清 PNG</span>
-                      </>
-                    )}
-                  </button>
+                  {canExportHd ? (
+                    <>
+                      <button
+                        type="button"
+                        disabled={!posterUrl || isGenerating}
+                        onClick={handleDownload}
+                        className="velvet-glow-btn flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold text-white transition active:scale-[0.98] disabled:opacity-50"
+                      >
+                        {downloadDone ? (
+                          <>
+                            <Check size={18} weight="bold" />
+                            <span>已保存 {formatMeta.label} 高清海报 ({formatMeta.ratio})</span>
+                          </>
+                        ) : (
+                          <>
+                            <DownloadSimple size={18} weight="bold" />
+                            <span>一键保存 {formatMeta.label} 高清 PNG</span>
+                          </>
+                        )}
+                      </button>
 
-                  {canNativeShare && (
+                      {canNativeShare && (
+                        <button
+                          type="button"
+                          disabled={!posterUrl || isGenerating}
+                          onClick={handleNativeShare}
+                          className="flex w-full items-center justify-center gap-2 rounded-full border border-[#F5D6DF]/22 bg-white/[0.06] px-5 py-2.5 text-xs font-semibold text-[#FDF6F8]"
+                        >
+                          <ShareNetwork size={16} weight="bold" className="text-[#E56389]" />
+                          <span>呼出手机系统直接转发</span>
+                        </button>
+                      )}
+                    </>
+                  ) : (
                     <button
                       type="button"
-                      disabled={!posterUrl || isGenerating}
-                      onClick={handleNativeShare}
-                      className="flex w-full items-center justify-center gap-2 rounded-full border border-[#F5D6DF]/22 bg-white/[0.06] px-5 py-2.5 text-xs font-semibold text-[#FDF6F8]"
+                      onClick={onRequestUnlock}
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#FDE6C4] px-5 py-3.5 text-sm font-bold text-[#1B110C] transition hover:bg-white active:scale-[0.98]"
                     >
-                      <ShareNetwork size={16} weight="bold" className="text-[#E56389]" />
-                      <span>呼出手机系统直接转发</span>
+                      <Crown size={18} weight="fill" />
+                      <span>解锁 Pro / 单项下载高清无水印海报</span>
+                      <LockSimple size={15} weight="bold" />
                     </button>
                   )}
                 </div>

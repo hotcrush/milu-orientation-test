@@ -28,6 +28,8 @@ import { SuitePosterModal } from '../SuitePosterModal';
 
 interface CoupleModuleViewProps {
   initialReport?: CoupleMatchReport | null;
+  isUnlocked: boolean;
+  onRequestUnlock: () => void;
   onCompleteReport: (report: CoupleMatchReport) => void;
   onBackToHub: () => void;
 }
@@ -44,6 +46,8 @@ const CATEGORIES: CoupleCategory[] = [
 
 export function CoupleModuleView({
   initialReport,
+  isUnlocked,
+  onRequestUnlock,
   onCompleteReport,
   onBackToHub,
 }: CoupleModuleViewProps) {
@@ -333,12 +337,18 @@ export function CoupleModuleView({
             <button
               type="button"
               onClick={() => {
+                if (!isUnlocked) {
+                  onRequestUnlock();
+                  return;
+                }
                 setActiveCat('atmosphere');
                 setStage('pickA');
               }}
               className="velvet-glow-btn inline-flex flex-1 items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white sm:flex-none"
             >
-              <span>开始勾选我的 30 项愿望</span>
+              <span>
+                {isUnlocked ? '开始勾选我的 30 项愿望' : '解锁并开始双人匹配（¥9.9 / Pro）'}
+              </span>
               <ArrowRight size={17} weight="bold" />
             </button>
           </div>

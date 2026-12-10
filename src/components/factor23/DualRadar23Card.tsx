@@ -20,6 +20,8 @@ import { generateDualFactor23Poster } from '../../utils/viralPosters';
 interface DualRadar23CardProps {
   myReport: Factor23Report;
   incomingPartner: P2PFactor23Payload | null;
+  isUnlocked: boolean;
+  onRequestUnlock: () => void;
   onSetPartner: (partner: P2PFactor23Payload) => void;
 }
 
@@ -38,6 +40,8 @@ function ptAt(idx: number, total: number, r: number) {
 export function DualRadar23Card({
   myReport,
   incomingPartner,
+  isUnlocked,
+  onRequestUnlock,
   onSetPartner,
 }: DualRadar23CardProps) {
   const [pasteInput, setPasteInput] = useState('');
@@ -47,6 +51,10 @@ export function DualRadar23Card({
   const [exported, setExported] = useState(false);
 
   const handlePastePartner = () => {
+    if (!isUnlocked) {
+      onRequestUnlock();
+      return;
+    }
     const decoded = decodeP2PToken(pasteInput);
     if (!decoded || decoded.kind !== 'factor23') {
       setPasteError('未识别到有效的 23 维 P2P 挑战链接或密令（F23.开头），请核对后再试。');
@@ -59,6 +67,10 @@ export function DualRadar23Card({
 
   // Built-in P2P Demo Partner (complementary profile) so users can preview the viral dual-overlay immediately
   const handleTryDemoPartner = () => {
+    if (!isUnlocked) {
+      onRequestUnlock();
+      return;
+    }
     // Generate an evocative complementary profile against the user's scores
     const demoScores = myReport.factors.map((f, idx) => {
       const compMap: Record<number, number> = {
@@ -85,20 +97,22 @@ export function DualRadar23Card({
     });
   };
 
-  if (!incomingPartner) {
+  if (!incomingPartner || !isUnlocked) {
     return (
       <section className="velvet-card mt-7 rounded-3xl p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D4456E]/22 px-3 py-1 text-xs font-semibold text-[#F7C5D3]">
               <UsersThree size={14} weight="duotone" />
-              <span>P2P 双人星芒叠加对比</span>
+              <span>P2P 双人星芒叠加对比 {!isUnlocked ? '· Pro' : ''}</span>
             </span>
             <h2 className="font-editorial mt-2.5 text-lg font-semibold text-[#FDF6F8] sm:text-xl">
-              粘贴好友的 23 维挑战链接，立刻解锁双人叠加雷达
+              {incomingPartner && !isUnlocked
+                ? `已收到 @${incomingPartner.nickname} 的 23 维星芒，解锁 Pro 立即查看双人契合度`
+                : '粘贴好友的 23 维挑战链接，立刻解锁双人叠加雷达'}
             </h2>
             <p className="mt-1 text-xs text-[#BDA0AA]">
-              无需注册或后端服务器，直接把好友发来的链接或 `F23.` 密令贴进来即可现场计算同频与权力互补度。
+              无需注册或后端服务器，直接把好友发来的链接或 F23. 密令贴进来即可现场计算同频与权力互补度。
             </p>
           </div>
           <button
@@ -106,7 +120,7 @@ export function DualRadar23Card({
             onClick={handleTryDemoPartner}
             className="rounded-full border border-[#FDE6C4]/35 bg-[#FDE6C4]/10 px-4 py-2 text-xs font-semibold text-[#FDE6C4] transition hover:bg-[#FDE6C4]/20"
           >
-            先看双人叠加演示
+            {isUnlocked ? '先看双人叠加演示' : '解锁双人叠加对比（Pro）'}
           </button>
         </div>
 
