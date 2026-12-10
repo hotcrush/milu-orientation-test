@@ -43,10 +43,10 @@ const SUITE_MODULES: {
     number: '02',
     badge: '48 题 / 24 题',
     title: '麋鹿八维性偏好原型测试',
-    meta: '八维丝绒雷达 · Dom / Switch / Sub 光谱 · 10 种暗夜麋鹿原型',
+    meta: '八维雷达 · Dom / Switch / Sub 光谱 · 10 种麋鹿原型',
     description:
-      '围绕主导、臣服、感官、纯爱、开放、张力、依恋与边界八大维度，生成灵肉二维象限、6 项细项热力与专属暗夜麋鹿人格原型。',
-    highlights: ['八维丝绒雷达', 'Dom/Sub 光谱', '10 种麋鹿原型'],
+      '围绕主导、臣服、感官、纯爱、开放、张力、依恋与边界八大维度，生成灵肉二维象限、6 项细项热力与专属麋鹿人格原型。',
+    highlights: ['八维雷达图', 'Dom/Sub 光谱', '10 种麋鹿原型'],
   },
   {
     id: 'bdsm',
@@ -72,11 +72,11 @@ const SUITE_MODULES: {
     id: 'couple',
     number: '05',
     badge: '30 项双人',
-    title: '双人暗夜愿望清单匹配',
-    meta: 'Yes / Maybe / No 匿名勾选 · 同机接力 & 异地加密密令',
+    title: '双人愿望清单匹配',
+    meta: 'Yes / Maybe / No 匿名勾选 · 同机接力 & 异地口令',
     description:
-      '双方各自匿名勾选 30 项暗夜亲密愿望，系统仅揭晓彼此都心动的交集清单，任意一方选择不考虑的项目彻底隐藏保密。',
-    highlights: ['单方拒绝隐藏', '同机 / 密令匹配', '双人契合海报'],
+      '双方各自匿名勾选 30 项亲密愿望，系统仅揭晓彼此都心动的交集清单，任意一方选择不考虑的项目彻底隐藏保密。',
+    highlights: ['单方拒绝隐藏', '同机 / 口令匹配', '双人契合海报'],
   },
 ];
 
@@ -119,17 +119,16 @@ export function SuiteHubView({
         >
           <p className="mb-3 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-[#E56389]">
             <Sparkle size={14} weight="fill" />
-            <span>Milu Midnight Intimacy Suite</span>
+            <span>Milu Assessment Suite</span>
           </p>
 
           <h1 className="font-editorial text-3xl font-semibold tracking-tight text-[#FDF6F8] sm:text-4xl lg:text-[46px] lg:leading-[1.16]">
-            暗夜私密测评馆，
-            <br />
-            解码你的<span className="text-[#E56389]">情欲与隐秘偏好</span>
+            探索你的
+            <span className="text-[#E56389]">亲密与偏好光谱</span>
           </h1>
 
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#C9AEB8] sm:text-base">
-            收录 5 套成人亲密与性心理探索工具，涵盖多维偏好雷达、角色浓度排行、压抑指数评估与双人匿名匹配。全程本地隐私计算，每项测评均支持生成多平台分享海报。
+            收录 5 套亲密关系与性心理探索工具，涵盖多维偏好雷达、角色浓度排行、压抑指数评估与双人匿名匹配。全程本地运算，支持生成多平台分享海报。
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -174,7 +173,7 @@ export function SuiteHubView({
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D090C]/80 via-transparent to-[#D4456E]/10" />
               <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F5D6DF]/15 bg-[#0D090C]/70 px-4 py-2.5 text-xs text-[#EAD3DA] backdrop-blur-md">
-                <span>5 套独立私密测评 · 支持手机端 &amp; 高清海报</span>
+                <span>5 套独立测评 · 支持手机端 &amp; 高清海报</span>
                 <span className="inline-flex items-center gap-1 font-medium text-[#F291AD]">
                   <LockKey size={14} weight="duotone" />
                   <span>纯前端零上传</span>
@@ -190,10 +189,10 @@ export function SuiteHubView({
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="font-editorial text-2xl font-semibold tracking-tight text-[#FDF6F8] sm:text-3xl">
-              选择今晚想探索的测评主题
+              全部测评项目
             </h2>
             <p className="mt-2 text-sm text-[#BDA0AA]">
-              五项独立测评自由选择，结果统一收录于本机「私密记录」中。
+              五项独立测评自由选择，结果统一保存在本机「历史记录」中。
             </p>
           </div>
         </div>

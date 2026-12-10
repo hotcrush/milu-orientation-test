@@ -221,7 +221,7 @@ export function Factor23ModuleView({
       .map((f) => `${f.code}·${f.name}：${f.score}分`)
       .join(' | ');
     const txt = [
-      `【暗夜麋鹿 · A–W 23 维性偏好数据化分析（${report.totalCount}题）】`,
+      `【麋鹿测评 · A–W 23 维性偏好数据化分析（${report.totalCount}题）】`,
       report.headline,
       `Top 6 高分因子：${top6}`,
       report.overview,
@@ -247,7 +247,7 @@ export function Factor23ModuleView({
           className="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-[#C4A6B1] transition hover:text-[#FDF6F8]"
         >
           <ArrowLeft size={15} weight="bold" />
-          <span>返回暗夜私密测评馆</span>
+          <span>返回首页</span>
         </button>
 
         <div className="velvet-card rounded-3xl p-6 sm:p-10">
@@ -784,7 +784,7 @@ export function Factor23ModuleView({
             onClick={onBackToHub}
             className="rounded-full border border-[#F5D6DF]/20 bg-white/[0.05] px-5 py-2.5 text-xs font-semibold text-[#FDF6F8] sm:text-sm"
           >
-            返回测评馆
+            返回首页
           </button>
           <button
             type="button"

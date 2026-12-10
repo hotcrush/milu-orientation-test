@@ -175,7 +175,7 @@ async function paintBaseCanvas(
   // Masthead
   ctx.fillStyle = p.accentSoft;
   ctx.font = `600 22px ${FONT_SANS}`;
-  ctx.fillText(`暗夜麋鹿 · ${suiteSubtitle}`, 64, 88);
+  ctx.fillText(`麋鹿测评 · ${suiteSubtitle}`, 64, 88);
 
   ctx.font = `600 20px ${FONT_SANS}`;
   const rw = ctx.measureText(rightBadge).width + 42;
@@ -202,7 +202,7 @@ function paintFooter(
   const dateStr = new Date(createdAt).toLocaleDateString('zh-CN');
   ctx.fillStyle = p.textMuted;
   ctx.font = `400 20px ${FONT_SANS}`;
-  ctx.fillText(`生成日期 ${dateStr} · 暗夜麋鹿私密测评馆 · ${moduleName}`, 64, height - 52);
+  ctx.fillText(`生成日期 ${dateStr} · 麋鹿测评 · ${moduleName}`, 64, height - 52);
 
   ctx.fillStyle = p.accentSoft;
   ctx.font = `500 20px ${FONT_SANS}`;
@@ -471,7 +471,7 @@ export async function generateCouplePosterDataUrl(
     width,
     height,
     p,
-    '双人暗夜契合匹配',
+    '双人愿望契合匹配',
     `${report.nameA} × ${report.nameB}`
   );
 
@@ -603,7 +603,7 @@ export async function generateCouplePosterDataUrl(
     listY + listH - 36
   );
 
-  paintFooter(ctx, width, height, p, report.createdAt, '双人暗夜愿望匹配');
+  paintFooter(ctx, width, height, p, report.createdAt, '双人愿望清单匹配');
   return canvas.toDataURL('image/png');
 }
 

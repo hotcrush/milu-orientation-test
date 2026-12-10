@@ -63,7 +63,7 @@ export function ReportView({ report, onRetake, onBackHome }: ReportViewProps) {
       .join('\n');
 
     const text = [
-      `【麋鹿性偏好测试 · ${report.mode === 'full' ? '暗夜完整版' : '微醺速测版'}报告】`,
+      `【麋鹿性偏好测试 · ${report.mode === 'full' ? '完整版' : '快速版'}报告】`,
       `专属原型：${report.archetype.deerName} · ${report.archetype.title}`,
       `权力倾向：${report.powerDynamic.label}`,
       `灵肉象限：${report.sensualQuadrant.label}`,

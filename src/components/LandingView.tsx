@@ -55,17 +55,15 @@ export function LandingView({
         >
           <p className="mb-3 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-[#E56389]">
             <Flame size={14} weight="fill" />
-            <span>Milu Midnight Intimacy Index</span>
+            <span>Milu 8-Dimension Profile</span>
           </p>
 
           <h1 className="font-editorial text-3xl font-semibold tracking-tight text-[#FDF6F8] sm:text-4xl lg:text-[44px] lg:leading-[1.18]">
-            褪去克制，窥见你
-            <br />
-            最隐秘的<span className="text-[#E56389]">情欲与偏好</span>
+            麋鹿八维性偏好测试
           </h1>
 
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#C9AEB8] sm:text-base">
-            掌控还是臣服，纯爱还是张力？通过 8 大亲密偏好维度、{fullTotal} 道直抵感官深处的情境题，为你绘制专属的暗夜麋鹿性偏好图谱。
+            通过 8 大亲密偏好维度、{fullTotal} 道情境题，量化评估你的主导与臣服光谱、感官敏锐度与关系偏好，匹配专属麋鹿原型。
           </p>
 
           {/* Velvet Configuration Panel */}
@@ -105,7 +103,7 @@ export function LandingView({
                   }`}
                 >
                   <div className="flex w-full items-center justify-between">
-                    <span className="text-sm font-semibold text-[#FDF6F8]">微醺速测版</span>
+                    <span className="text-sm font-semibold text-[#FDF6F8]">快速体验版</span>
                     <span className="tabular-nums rounded-full border border-[#F5D6DF]/20 bg-white/8 px-2.5 py-0.5 text-[11px] font-medium text-[#F5D6DF]">
                       {quickTotal} 题
                     </span>
@@ -150,7 +148,7 @@ export function LandingView({
                 onClick={onStartNew}
                 className="velvet-glow-btn inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3.5 text-sm font-semibold text-white transition active:scale-[0.98] sm:flex-none sm:px-8"
               >
-                <span>{selectedMode === 'full' ? '开启暗夜完整测评' : '开始微醺速测'}</span>
+                <span>{selectedMode === 'full' ? '开始完整版测评' : '开始快速版测评'}</span>
                 <ArrowRight size={17} weight="bold" />
               </button>
 
@@ -186,7 +184,7 @@ export function LandingView({
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D090C]/75 via-transparent to-[#D4456E]/10" />
               <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F5D6DF]/15 bg-[#0D090C]/70 px-4 py-2.5 text-xs text-[#EAD3DA] backdrop-blur-md">
-                <span>10 种暗夜麋鹿性偏好原型 · 一键导出高清海报</span>
+                <span>10 种麋鹿性偏好原型 · 一键导出高清海报</span>
                 <span className="inline-flex items-center gap-1 font-medium text-[#F291AD]">
                   <LockKey size={14} weight="duotone" />
                   <span>仅本地可见</span>
@@ -201,10 +199,10 @@ export function LandingView({
       <section className="border-t border-[#F5D6DF]/10 py-14">
         <div className="max-w-2xl">
           <h2 className="font-editorial text-2xl font-semibold tracking-tight text-[#FDF6F8] sm:text-3xl">
-            比心动更诚实的，是暗夜里的感官本能
+            多维结构拆解
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-[#BDA0AA] sm:text-base">
-            完整版麋鹿性偏好评估从权力动态、感官唤醒与情绪依恋三大核心层，解构你在亲密中的隐秘开关。
+            从权力动态、感官唤醒与情绪依恋三个层面，呈现你的亲密关系特征。
           </p>
         </div>
 

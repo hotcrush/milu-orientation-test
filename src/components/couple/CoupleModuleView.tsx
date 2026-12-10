@@ -83,7 +83,7 @@ export function CoupleModuleView({
   const handleDecodeAndMatch = () => {
     const decoded = decodeCouplePasscode(partnerCode);
     if (!decoded) {
-      setCodeError('未识别到有效的暗夜密令（格式应为 MILU-开头的一串字符），请核对后再试。');
+      setCodeError('未识别到有效的匹配口令（格式应为 MILU-开头的一串字符），请核对后再试。');
       return;
     }
     setCodeError('');
@@ -290,26 +290,25 @@ export function CoupleModuleView({
           className="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-[#C4A6B1] hover:text-[#FDF6F8]"
         >
           <ArrowLeft size={15} weight="bold" />
-          <span>返回暗夜私密测评馆</span>
+          <span>返回首页</span>
         </button>
 
         <div className="velvet-card rounded-3xl p-6 sm:p-10">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4456E]/35 bg-[#D4456E]/18 px-3 py-1 text-xs font-medium text-[#F7C5D3]">
             <Heart size={14} weight="fill" />
-            <span>双人暗夜愿望清单 · Yes / Maybe / No</span>
+            <span>双人愿望清单 · Yes / Maybe / No</span>
           </span>
 
           <h1 className="font-editorial mt-4 text-2xl font-semibold text-[#FDF6F8] sm:text-4xl">
-            只揭晓双方共同心动的
-            <span className="text-[#E56389]">隐秘交集，拒绝尴尬</span>
+            双人愿望清单匹配
           </h1>
 
           <p className="mt-4 text-sm leading-relaxed text-[#C9AEB8] sm:text-base">
-            你们各自匿名对 30 项暗夜亲密愿望勾选“渴望 / 可试 / 不考虑”。匹配后系统
+            双方各自匿名对 30 项亲密愿望勾选“渴望 / 可试 / 不考虑”。匹配后系统
             <strong className="font-semibold text-[#FDF6F8]">仅展示双方都心动的交集清单</strong>
             ，任何单方拒绝的项目都会彻底隐藏保密。支持
             <strong className="font-semibold text-[#FDF6F8]">同机现场接力</strong>与
-            <strong className="font-semibold text-[#FDF6F8]">异地加密密令互换</strong>。
+            <strong className="font-semibold text-[#FDF6F8]">异地口令互换</strong>。
           </p>
 
           <div className="mt-6">
@@ -317,7 +316,7 @@ export function CoupleModuleView({
               htmlFor="couple-name-a"
               className="block text-xs font-semibold text-[#D6B8C2]"
             >
-              你的暗夜代号 / 昵称（将显示在匹配报告与海报上）
+              你的昵称（将显示在匹配报告与海报上）
             </label>
             <input
               id="couple-name-a"
@@ -325,7 +324,7 @@ export function CoupleModuleView({
               maxLength={10}
               value={nameA}
               onChange={(e) => setNameA(e.target.value)}
-              placeholder="例如：林夕 / 午夜玫瑰（可留空）"
+              placeholder="例如：林夕 / Rose（可留空）"
               className="mt-2 w-full max-w-sm rounded-xl border border-[#F5D6DF]/18 bg-white/[0.04] px-4 py-3 text-sm text-[#FDF6F8] placeholder-[#8F737E] focus:border-[#E56389] focus:outline-none"
             />
           </div>
@@ -357,7 +356,7 @@ export function CoupleModuleView({
         setStage('shareOrRelay');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       },
-      '生成暗夜密令 / 交给 TA'
+      '生成匹配口令 / 交给 TA'
     );
   }
 
@@ -416,7 +415,7 @@ export function CoupleModuleView({
             <div className="flex items-center gap-2 text-[#F289A7]">
               <Key size={19} weight="duotone" />
               <h2 className="text-base font-semibold text-[#FDF6F8]">
-                方式二：异地互换 · 复制专属加密暗夜密令
+                方式二：异地互换 · 复制专属匹配口令
               </h2>
             </div>
 
@@ -436,7 +435,7 @@ export function CoupleModuleView({
 
             <div className="mt-4 border-t border-[#F5D6DF]/10 pt-4">
               <label className="block text-xs font-medium text-[#D6B8C2]">
-                已收到 TA 发来的暗夜密令？粘贴到下方立即匹配：
+                已收到 TA 发来的匹配口令？粘贴到下方立即匹配：
               </label>
               <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                 <input
@@ -470,7 +469,7 @@ export function CoupleModuleView({
               ← 返回修改我的勾选
             </button>
             <button type="button" onClick={onBackToHub} className="hover:text-white">
-              返回测评馆
+              返回首页
             </button>
           </div>
         </div>
@@ -484,7 +483,7 @@ export function CoupleModuleView({
       answersB,
       setAnswersB,
       handleFinishRelayB,
-      '揭晓双人隐秘契合报告'
+      '揭晓双人契合报告'
     );
   }
 
@@ -648,7 +647,7 @@ export function CoupleModuleView({
 
       <SuitePosterModal
         open={posterOpen}
-        title={`${report.nameA} × ${report.nameB} 双人暗夜契合海报`}
+        title={`${report.nameA} × ${report.nameB} 双人契合海报`}
         filenamePrefix={`双人契合海报-${report.nameA}-${report.nameB}`}
         showNicknameInput={false}
         renderPoster={renderPoster}

@@ -129,7 +129,7 @@ export function ViralShareModal({
       const file = await dataUrlToPngFile(posterUrl, filename);
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
-          title: `暗夜麋鹿 · ${moduleTitle}`,
+          title: `麋鹿测评 · ${moduleTitle}`,
           text: headline,
           files: [file],
         });
@@ -297,7 +297,7 @@ export function ViralShareModal({
                     {/* Velvet Palette */}
                     <div>
                       <label className="block text-xs font-semibold text-[#D6B8C2]">
-                        海报微醺色调
+                        海报配色
                       </label>
                       <div className="mt-2 grid grid-cols-3 gap-2">
                         {POSTER_THEMES.map((item) => {
@@ -330,7 +330,7 @@ export function ViralShareModal({
                         htmlFor="viral-poster-nick"
                         className="block text-xs font-semibold text-[#D6B8C2]"
                       >
-                        你的暗夜代号（将同步写入海报与 P2P 扫码挑战页）
+                        你的昵称（将同步写入海报与 P2P 扫码对比页）
                       </label>
                       <input
                         id="viral-poster-nick"
@@ -338,7 +338,7 @@ export function ViralShareModal({
                         maxLength={12}
                         value={nickname}
                         onChange={(e) => setNickname(e.target.value)}
-                        placeholder="如：午夜微醺 / Rose（可留空）"
+                        placeholder="如：林夕 / Rose（可留空）"
                         className="mt-2 w-full rounded-xl border border-[#F5D6DF]/18 bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#FDF6F8] placeholder-[#8F737E] focus:border-[#E56389] focus:outline-none"
                       />
                     </div>
@@ -350,7 +350,7 @@ export function ViralShareModal({
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FDE6C4]">
                           <LinkIcon size={14} weight="bold" />
-                          <span>专属 P2P 暗夜同频挑战链接</span>
+                          <span>专属 P2P 对比链接</span>
                         </span>
                         <span className="text-[10px] text-[#DFC6CE]">零服务器加密直连</span>
                       </div>

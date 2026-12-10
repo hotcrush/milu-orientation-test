@@ -12,7 +12,7 @@ interface NavbarProps {
 }
 
 const NAV_TABS: { id: ActiveModule; label: string }[] = [
-  { id: 'hub', label: '测评馆' },
+  { id: 'hub', label: '首页' },
   { id: 'factor23', label: '23维69题' },
   { id: 'milu', label: '麋鹿偏好' },
   { id: 'bdsm', label: '16维角色' },
@@ -58,10 +58,7 @@ export function Navbar({
           </span>
           <div className="flex items-baseline gap-2">
             <span className="font-editorial text-base font-semibold tracking-wide text-[#FDF6F8] sm:text-lg">
-              暗夜麋鹿
-            </span>
-            <span className="hidden rounded-full border border-[#D4456E]/35 bg-[#D4456E]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#F5C1D0] sm:inline-block">
-              私密测评馆
+              麋鹿测评
             </span>
           </div>
         </button>
@@ -114,7 +111,7 @@ export function Navbar({
               className="inline-flex items-center gap-1.5 rounded-full border border-[#F5D6DF]/18 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[#FDF6F8] transition hover:border-[#D4456E]/55 hover:bg-[#D4456E]/15 active:scale-[0.98] sm:text-sm"
             >
               <ClockCounterClockwise size={16} weight="bold" className="text-[#E56389]" />
-              <span>私密记录</span>
+              <span>历史记录</span>
               {historyCount > 0 && (
                 <span className="tabular-nums ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D4456E] px-1.5 text-[11px] font-semibold text-white">
                   {historyCount}

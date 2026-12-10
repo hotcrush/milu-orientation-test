@@ -85,7 +85,7 @@ export function HistoryDrawer({
           <motion.aside
             role="dialog"
             aria-modal="true"
-            aria-label="本地私密记录"
+            aria-label="本地历史记录"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -96,7 +96,7 @@ export function HistoryDrawer({
             <div className="flex items-center justify-between border-b border-[#F5D6DF]/10 px-6 py-4">
               <div className="flex items-center gap-2">
                 <ClockCounterClockwise size={20} weight="duotone" className="text-[#E56389]" />
-                <h2 className="text-base font-semibold text-[#FDF6F8]">暗夜私密记录</h2>
+                <h2 className="text-base font-semibold text-[#FDF6F8]">本地历史记录</h2>
               </div>
               <button
                 type="button"
@@ -114,9 +114,9 @@ export function HistoryDrawer({
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D4456E]/18 text-[#F289A7]">
                     <ClockCounterClockwise size={24} weight="duotone" />
                   </div>
-                  <p className="mt-4 text-sm font-semibold text-[#FDF6F8]">暂无私密记录</p>
+                  <p className="mt-4 text-sm font-semibold text-[#FDF6F8]">暂无历史记录</p>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#B89BA5]">
-                    完成测评馆内任意测试后，报告都会加密留存在当前浏览器本地，方便随时回看或重新导出海报。
+                    完成任意测试后，报告都会保存在当前浏览器本地，方便随时回看或重新导出海报。
                   </p>
                 </div>
               ) : (

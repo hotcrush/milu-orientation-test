@@ -226,8 +226,8 @@ export default function App() {
               <span>
                 <strong className="text-[#FDE6C4]">@{p2pChallenge.nickname}</strong> 向你发起了{' '}
                 {p2pChallenge.kind === 'factor23'
-                  ? 'A–W 23 维暗夜同频挑战（测完自动解锁双人叠加雷达！）'
-                  : `麋鹿原型挑战（TA 是 ${p2pChallenge.deerName}）`}
+                  ? 'A–W 23 维同频对比（测完自动解锁双人叠加雷达）'
+                  : `麋鹿原型对比（TA 是 ${p2pChallenge.deerName}）`}
               </span>
             </div>
             <div className="flex items-center gap-2">

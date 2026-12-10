@@ -326,7 +326,7 @@ export async function generateFactor23ViralPoster(params: {
   const qrUrl = buildP2PChallengeUrl(token);
   const top1 = report.topFactors[0];
   const top3 = report.topFactors.slice(0, 3);
-  const displayNick = nickname.trim() ? `@${nickname.trim().slice(0, 12)}` : '暗夜麋鹿 · 23维测评';
+  const displayNick = nickname.trim() ? `@${nickname.trim().slice(0, 12)}` : '麋鹿测评 · 23维';
 
   // ---- X (Twitter) 16:9 Horizontal Dark Intelligence Card (1600 × 900) ----
   if (format === 'x_169') {
@@ -358,7 +358,7 @@ export async function generateFactor23ViralPoster(params: {
 
     ctx.fillStyle = p.textPrimary;
     ctx.font = `700 66px ${FONT_SERIF}`;
-    ctx.fillText(`我的暗夜峰值：${top1.name}`, 72, 268);
+    ctx.fillText(`我的最高因子：${top1.name}`, 72, 268);
 
     ctx.fillStyle = p.textSecondary;
     ctx.font = `400 24px ${FONT_SANS}`;
@@ -395,7 +395,7 @@ export async function generateFactor23ViralPoster(params: {
     await renderQrToCanvas(ctx, qrUrl, 92, 719, 104, '#100B0E', '#FDF6F8');
     ctx.fillStyle = p.textPrimary;
     ctx.font = `700 24px ${FONT_SERIF}`;
-    ctx.fillText('扫码接受 P2P 暗夜同频挑战', 220, 758);
+    ctx.fillText('扫码接受 P2P 同频对比', 220, 758);
     ctx.fillStyle = p.textSecondary;
     ctx.font = `400 19px ${FONT_SANS}`;
     ctx.fillText('测完 23 维星芒，自动叠加双人雷达看契合度', 220, 796);
@@ -428,7 +428,7 @@ export async function generateFactor23ViralPoster(params: {
   // Top Header
   ctx.fillStyle = p.accentSoft;
   ctx.font = `600 22px ${FONT_SANS}`;
-  ctx.fillText(`暗夜麋鹿 · ${isDouyin ? '抖音挑战版' : '小红书爆款封面'}`, 64, 84);
+  ctx.fillText(`麋鹿测评 · ${isDouyin ? '9:16 分享卡' : '3:4 封面卡'}`, 64, 84);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = p.textSecondary;
@@ -482,7 +482,7 @@ export async function generateFactor23ViralPoster(params: {
 
     ctx.fillStyle = p.textPrimary;
     ctx.font = `600 26px ${FONT_SERIF}`;
-    ctx.fillText('我的暗夜 Top 5 显性偏好', 108, barCardY + 56);
+    ctx.fillText('我的 Top 5 显性偏好', 108, barCardY + 56);
 
     report.topFactors.slice(0, 5).forEach((f, idx) => {
       const y = barCardY + 114 + idx * 74;
@@ -520,7 +520,7 @@ export async function generateFactor23ViralPoster(params: {
 
   ctx.fillStyle = '#FDE6C4';
   ctx.font = `700 22px ${FONT_SANS}`;
-  ctx.fillText('P2P 暗夜同频挑战 · 扫码即测', 108, qrCardY + 66);
+  ctx.fillText('P2P 同频对比 · 扫码即测', 108, qrCardY + 66);
 
   ctx.fillStyle = p.textPrimary;
   ctx.font = `700 34px ${FONT_SERIF}`;
@@ -558,7 +558,7 @@ export async function generateMiluViralPoster(params: {
   const p = PALETTES[theme];
   const token = encodeMiluP2PToken(report, nickname);
   const qrUrl = buildP2PChallengeUrl(token);
-  const displayNick = nickname.trim() ? `@${nickname.trim().slice(0, 12)}` : '暗夜麋鹿 · 八维原型';
+  const displayNick = nickname.trim() ? `@${nickname.trim().slice(0, 12)}` : '麋鹿测评 · 八维原型';
 
   if (format === 'x_169') {
     const width = 1600;
@@ -615,10 +615,10 @@ export async function generateMiluViralPoster(params: {
     await renderQrToCanvas(ctx, qrUrl, 94, 712, 106, '#100B0E', '#FDF6F8');
     ctx.fillStyle = p.textPrimary;
     ctx.font = `700 25px ${FONT_SERIF}`;
-    ctx.fillText('扫码测出你的暗夜麋鹿原型', 226, 756);
+    ctx.fillText('扫码测出你的麋鹿原型', 226, 756);
     ctx.fillStyle = p.textSecondary;
     ctx.font = `400 19px ${FONT_SANS}`;
-    ctx.fillText('8 大亲密维度 · 10 种暗夜原型 · 纯本地隐私', 226, 796);
+    ctx.fillText('8 大亲密维度 · 10 种原型 · 纯本地隐私', 226, 796);
 
     // Right Radar Card
     drawRoundedRect(ctx, 744, 56, 788, 788, 36);
@@ -644,7 +644,7 @@ export async function generateMiluViralPoster(params: {
 
   ctx.fillStyle = p.accentSoft;
   ctx.font = `600 22px ${FONT_SANS}`;
-  ctx.fillText(`暗夜麋鹿性偏好 · ${isDouyin ? '抖音竖屏卡' : '小红书 3:4 封面'}`, 64, 82);
+  ctx.fillText(`麋鹿性偏好 · ${isDouyin ? '9:16 竖屏卡' : '3:4 封面卡'}`, 64, 82);
   ctx.textAlign = 'right';
   ctx.fillText(displayNick, width - 64, 82);
   ctx.textAlign = 'left';
@@ -736,10 +736,10 @@ export async function generateMiluViralPoster(params: {
   await renderQrToCanvas(ctx, qrUrl, width - 64 - 36 - 160, qrCardY + 32, 160, '#100B0E', '#FDF6F8');
   ctx.fillStyle = '#FDE6C4';
   ctx.font = `700 22px ${FONT_SANS}`;
-  ctx.fillText('暗夜麋鹿 · 扫码测出你的原型', 108, qrCardY + 66);
+  ctx.fillText('麋鹿测评 · 扫码测出你的原型', 108, qrCardY + 66);
   ctx.fillStyle = p.textPrimary;
   ctx.font = `700 34px ${FONT_SERIF}`;
-  ctx.fillText('看看你是哪一种暗夜麋鹿？', 108, qrCardY + 118);
+  ctx.fillText('看看你是哪一种麋鹿原型？', 108, qrCardY + 118);
   ctx.fillStyle = p.textSecondary;
   ctx.font = `400 21px ${FONT_SANS}`;
   ctx.fillText(`寻找高契合搭档：${report.archetype.bestMatch.split(' / ')[0]}`, 108, qrCardY + 164);
@@ -829,7 +829,7 @@ export async function generateDualFactor23Poster(params: {
 
   ctx.fillStyle = '#FDE6C4';
   ctx.font = `700 23px ${FONT_SANS}`;
-  ctx.fillText('双人暗夜火花解码', 108, 1200);
+  ctx.fillText('双人契合特征解读', 108, 1200);
 
   let y = 1248;
   ctx.font = `500 21px ${FONT_SANS}`;

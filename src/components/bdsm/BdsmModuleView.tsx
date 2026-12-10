@@ -108,7 +108,7 @@ export function BdsmModuleView({
       .map((r, i) => `${i + 1}. ${r.name}（${r.english}）：${r.score}%`)
       .join('\n');
     const txt = [
-      '【暗夜麋鹿 · BDSM 16 维亲密角色谱】',
+      '【麋鹿测评 · BDSM 16 维亲密角色谱】',
       `NO.1 主角色：${report.topRole.name} (${report.topRole.score}%)`,
       report.summary,
       '',
@@ -133,7 +133,7 @@ export function BdsmModuleView({
           className="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-[#C4A6B1] transition hover:text-[#FDF6F8]"
         >
           <ArrowLeft size={15} weight="bold" />
-          <span>返回暗夜私密测评馆</span>
+          <span>返回首页</span>
         </button>
 
         <div className="velvet-card rounded-3xl p-6 sm:p-10">
@@ -143,8 +143,7 @@ export function BdsmModuleView({
           </span>
 
           <h1 className="font-editorial mt-4 text-2xl font-semibold text-[#FDF6F8] sm:text-4xl">
-            表面克制温和，
-            <span className="text-[#E56389]">暗夜里藏着哪几种反差角色？</span>
+            BDSM 16 维亲密角色谱
           </h1>
 
           <p className="mt-4 text-sm leading-relaxed text-[#C9AEB8] sm:text-base">
@@ -189,7 +188,7 @@ export function BdsmModuleView({
               className="inline-flex items-center gap-1 rounded-full border border-[#F5D6DF]/16 bg-white/[0.04] px-3 py-1 text-xs text-[#D6B8C2] hover:text-white"
             >
               <ArrowLeft size={13} weight="bold" />
-              <span>测评馆</span>
+              <span>首页</span>
             </button>
             <span className="rounded-full border border-[#D4456E]/35 bg-[#D4456E]/18 px-3 py-1 text-xs font-medium text-[#F7C5D3]">
               {currentQ.tag}
@@ -464,7 +463,7 @@ export function BdsmModuleView({
             onClick={onBackToHub}
             className="rounded-full border border-[#F5D6DF]/20 bg-white/[0.05] px-5 py-2.5 text-xs font-semibold text-[#FDF6F8] sm:text-sm"
           >
-            返回测评馆
+            返回首页
           </button>
           <button
             type="button"
@@ -501,7 +500,7 @@ export function BdsmModuleView({
       <SuitePosterModal
         open={posterOpen}
         title="BDSM 16 维亲密角色排行海报"
-        filenamePrefix={`暗夜角色榜-${report.topRole.name}`}
+        filenamePrefix={`角色榜-${report.topRole.name}`}
         renderPoster={renderPoster}
         onClose={() => setPosterOpen(false)}
       />

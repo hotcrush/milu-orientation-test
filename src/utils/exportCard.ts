@@ -25,8 +25,8 @@ interface PosterPalette {
 }
 
 export const POSTER_THEMES: { id: PosterThemeId; label: string; swatch: string }[] = [
-  { id: 'velvet', label: '午夜绯绒', swatch: '#D4456E' },
-  { id: 'champagne', label: '微醺暗金', swatch: '#D49463' },
+  { id: 'velvet', label: '绯红丝绒', swatch: '#D4456E' },
+  { id: 'champagne', label: '香槟暖金', swatch: '#D49463' },
   { id: 'obsidian', label: '星夜暮紫', swatch: '#B35B8C' },
 ];
 
@@ -460,7 +460,7 @@ export async function generateSharePosterDataUrl(
     ? `@${options.nickname.trim().slice(0, 14)}`
     : report.mode === 'full'
       ? `完整 ${report.totalCount} 题深度版`
-      : `微醺 ${report.totalCount} 题速测版`;
+      : `快速 ${report.totalCount} 题体验版`;
   ctx.font = `600 20px ${fontStack}`;
   const rtW = ctx.measureText(rightTag).width + 44;
   drawRoundedRect(ctx, width - 64 - rtW, 56, rtW, 44, 22);
@@ -585,7 +585,7 @@ export async function generateSharePosterDataUrl(
     const dateStr = new Date(report.createdAt).toLocaleDateString('zh-CN');
     ctx.fillStyle = p.textMuted;
     ctx.font = `400 20px ${fontStack}`;
-    ctx.fillText(`生成日期 ${dateStr} · 麋鹿性偏好测试（暗夜隐私卡）`, 64, height - 62);
+    ctx.fillText(`生成日期 ${dateStr} · 麋鹿性偏好测试（隐私简卡）`, 64, height - 62);
     ctx.fillStyle = p.accentSoft;
     ctx.font = `500 20px ${fontStack}`;
     ctx.textAlign = 'right';
@@ -853,7 +853,7 @@ export async function generateSharePosterDataUrl(
   const dateStr = new Date(report.createdAt).toLocaleDateString('zh-CN');
   ctx.fillStyle = p.textMuted;
   ctx.font = `400 20px ${fontStack}`;
-  ctx.fillText(`生成日期 ${dateStr} · 麋鹿性偏好测试（暗夜完整长图报告）`, 64, height - 48);
+  ctx.fillText(`生成日期 ${dateStr} · 麋鹿性偏好测试（完整长图报告）`, 64, height - 48);
 
   ctx.fillStyle = p.accentSoft;
   ctx.font = `500 20px ${fontStack}`;

@@ -195,7 +195,7 @@ export function SensualMatrixCard({
             </span>
           </div>
           <p className="mt-1 text-xs text-[#BDA0AA]">
-            由具体情境题交叉推演，呈现你在前戏氛围、角色代入与事后安抚上的隐秘敏感点
+            由具体情境题交叉推演，呈现你在前戏氛围、角色代入与事后安抚上的偏好分布
           </p>
 
           <div className="mt-5 space-y-4">

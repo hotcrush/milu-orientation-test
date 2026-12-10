@@ -94,7 +94,7 @@ export function SriModuleView({
       .map((d) => `· ${d.label}：${d.score}分（${d.level}）`)
       .join('\n');
     const txt = [
-      '【暗夜麋鹿 · 性压抑指数测评 (SRI)】',
+      '【麋鹿测评 · 性压抑指数测评 (SRI)】',
       `综合指数：${report.totalIndex} / 100（${report.tierTitle}）`,
       report.summary,
       '',
@@ -118,7 +118,7 @@ export function SriModuleView({
           className="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-[#C4A6B1] transition hover:text-[#FDF6F8]"
         >
           <ArrowLeft size={15} weight="bold" />
-          <span>返回暗夜私密测评馆</span>
+          <span>返回首页</span>
         </button>
 
         <div className="velvet-card rounded-3xl p-6 sm:p-10">
@@ -163,7 +163,7 @@ export function SriModuleView({
               className="inline-flex items-center gap-1 rounded-full border border-[#F5D6DF]/16 bg-white/[0.04] px-3 py-1 text-xs text-[#D6B8C2] hover:text-white"
             >
               <ArrowLeft size={13} weight="bold" />
-              <span>测评馆</span>
+              <span>首页</span>
             </button>
             <span className="rounded-full border border-[#D4456E]/35 bg-[#D4456E]/18 px-3 py-1 text-xs font-medium text-[#F7C5D3]">
               {currentQ.tag}
@@ -440,7 +440,7 @@ export function SriModuleView({
             onClick={onBackToHub}
             className="rounded-full border border-[#F5D6DF]/20 bg-white/[0.05] px-5 py-2.5 text-xs font-semibold text-[#FDF6F8] sm:text-sm"
           >
-            返回测评馆
+            返回首页
           </button>
           <button
             type="button"

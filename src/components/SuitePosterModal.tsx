@@ -158,7 +158,7 @@ export function SuitePosterModal({
                 <div className="space-y-5">
                   <div>
                     <label className="block text-xs font-semibold text-[#D6B8C2]">
-                      海报微醺色调
+                      海报配色
                     </label>
                     <div className="mt-2.5 grid grid-cols-3 gap-2">
                       {POSTER_THEMES.map((item) => {

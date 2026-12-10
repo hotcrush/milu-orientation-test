@@ -58,7 +58,7 @@ export function encodeFactor23P2PToken(report: Factor23Report, nickname: string)
   const scoreChars = report.factors
     .map((f) => String.fromCharCode(97 + Math.max(0, Math.min(25, f.score))))
     .join('');
-  const cleanName = nickname.trim().slice(0, 12) || '暗夜旅人';
+  const cleanName = nickname.trim().slice(0, 12) || '旅人';
   return `F23.${scoreChars}.${toBase64Url(cleanName)}`;
 }
 
@@ -83,7 +83,7 @@ export function decodeP2PToken(rawInput: string): P2PChallengePayload | null {
         const v = ch.charCodeAt(0) - 97;
         return v >= 0 && v <= 25 ? v : 0;
       });
-      const nickname = fromBase64Url(parts[2]) || '暗夜旅人';
+      const nickname = fromBase64Url(parts[2]) || '旅人';
       return { kind: 'factor23', nickname, scores };
     }
 
@@ -95,8 +95,8 @@ export function decodeP2PToken(rawInput: string): P2PChallengePayload | null {
       if (scores.length !== 8) return null;
       return {
         kind: 'milu',
-        nickname: arr[0] || '暗夜旅人',
-        deerName: arr[1] || '暗夜麋鹿',
+        nickname: arr[0] || '旅人',
+        deerName: arr[1] || '麋鹿原型',
         archetypeTitle: arr[2] || '亲密原型',
         scores,
       };
@@ -194,20 +194,20 @@ export function computeFactor23P2PMatch(
     Math.max(46, Math.min(99, simScore * 0.78 + compBonus + sharedPeaks.length * 3.5))
   );
 
-  let title = '暗夜同频 · 危险默契';
-  let summary = '你们的星芒轮廓不仅拥有高度重叠的审美共振，更在隐秘张力处严丝合缝。';
+  let title = '高度同频 · 默契契合';
+  let summary = '你们的星芒轮廓不仅拥有高度重叠的审美共振，也在互补维度上相当合拍。';
   if (compatibility >= 90) {
-    title = '天选暗夜绝配 · 灵魂锁频';
-    summary = '极其罕见的超高同频！你们的峰值偏好与权力互补几乎像同一枚硬币的正反两面。';
+    title = '极高同频 · 天生契合';
+    summary = '罕见的超高同频！你们的峰值偏好与权力互补几乎像同一枚硬币的正反两面。';
   } else if (compatibility >= 78) {
-    title = '危险同频 · 一拍即合';
-    summary = '你们在氛围审美与核心开关上极度合拍，只需一点微醺催化就能瞬间点燃张力。';
+    title = '高度同频 · 一拍即合';
+    summary = '你们在氛围审美与核心开关上十分合拍，很容易建立默契的亲密节奏。';
   } else if (compatibility >= 64) {
-    title = '反差碰撞 · 越探越上头';
-    summary = '你们保留着各自鲜明的反差个性，既有共同心动点，也能给彼此带来意想不到的新鲜感。';
+    title = '反差碰撞 · 互补吸引';
+    summary = '你们保留着各自鲜明的反差个性，既有共同心动点，也能给彼此带来新鲜感。';
   } else {
-    title = '异色星芒 · 奇妙未知';
-    summary = '你们来自两片不同的暗夜星域，彼此的差异反而构成了极具探索欲的神秘吸引力。';
+    title = '异色星芒 · 独特差异';
+    summary = '你们的星芒分布差异明显，彼此不同的节奏反而构成了值得了解的独特视角。';
   }
 
   return {
@@ -244,17 +244,17 @@ export function buildSocialShareCopy(params: {
       '👇 评论区晒出你的最高分因子，看看有没有和我完全互补的绝配 👀',
       `🔗 点开我的挑战链接测完直接看双人叠加契合度：${challengeUrl}`,
       '',
-      '#麋鹿性偏好测试 #23维雷达图 #暗夜心理测试 #情侣必测 #亲密关系 #自我探索',
+      '#麋鹿性偏好测试 #23维雷达图 #心理测试 #情侣必测 #亲密关系 #自我探索',
     ].join('\n');
   }
 
   if (platform === 'douyin') {
     return [
-      `敢不敢来测一下你和我的暗夜契合度？🥀`,
+      `敢不敢来测一下你和我的契合度？🥀`,
       `我刚测完【${moduleTitle}】：${headline}（${highlights}）`,
       `把你的最高分打在评论区，或者点链接直接测我们的双人叠加雷达 👇`,
       challengeUrl,
-      '#麋鹿测试 #23维性偏好雷达图 #情侣默契测试 #心理测试 #微醺',
+      '#麋鹿测试 #23维性偏好雷达图 #情侣默契测试 #心理测试',
     ].join('\n');
   }
 

@@ -80,7 +80,7 @@ export function DualRadar23Card({
     });
     onSetPartner({
       kind: 'factor23',
-      nickname: '暗夜互补灵魂（示例）',
+      nickname: '互补示例',
       scores: demoScores,
     });
   };
@@ -175,7 +175,7 @@ export function DualRadar23Card({
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDE6C4] px-3 py-1 text-xs font-bold text-[#1B110C]">
             <Lightning size={14} weight="fill" />
-            <span>P2P 双人暗夜同频已解锁</span>
+            <span>P2P 双人同频对比已解锁</span>
           </span>
           <h2 className="font-editorial mt-2.5 text-2xl font-semibold text-[#FDF6F8] sm:text-3xl">
             {myName.trim() || '我'} × {match.partnerName} · 契合度{' '}
